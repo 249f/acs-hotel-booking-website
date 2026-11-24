@@ -1109,6 +1109,10 @@ select {
   font-weight: 700;
   letter-spacing: 1.8px;
   min-width: 0;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   white-space: nowrap;
   padding: 0 8px;
   text-align: center;
@@ -1117,6 +1121,18 @@ select {
 }
 .hotel-brand + .hotel-brand {
   border-inline-start: 1px solid rgba(255, 255, 255, 0.25);
+}
+.hotel-brand.grandhotel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.hotel-brand.grandhotel img {
+  display: block;
+  width: auto;
+  max-width: 145px;
+  max-height: 42px;
+  object-fit: contain;
 }
 .hotel-brand.marriott {
   font-size: 17px;
