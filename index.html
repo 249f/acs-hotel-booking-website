@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071525">
+  <meta name="description" content="إقامة — اكتشف واحجز أفضل الفنادق والمنتجعات حول العالم.">
+  <title>إقامة | احجز إقامتك القادمة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-glow"></div>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="إقامة - الرئيسية"><span class="brand-mark">⌂</span><span>إقامة</span></a>
+    <button class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav">
+      <a class="active" href="#top">الرئيسية</a><a href="#destinations">الوجهات</a><a href="#hotels">الفنادق</a><a href="#offers">العروض</a><a href="#about">من نحن</a>
+    </nav>
+    <a class="header-action" href="#booking">ابدأ رحلتك <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="booking">
+      <div class="hero-image"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <!-- <span class="eyebrow"><i></i> رحلتك القادمة تبدأ من هنا</span> -->
+        <h1>أماكن استثنائية،<br><em>وذكريات لا تُنسى.</em></h1>
+        <p class="hero-copy">اكتشف وجهات ملهمة، واختر إقامتك المثالية<br class="desktop-only"> من بين آلاف الفنادق حول العالم.</p>
+      </div>
+
+      <div class="hero-bottom brand-strip" aria-label="فنادق وشركاء إقامة">
+        <span class="brand-strip-label">نمنحك خيارات من علامات فندقية تثق بها</span>
+        <div class="hotel-brands">
+          <span class="hotel-brand marriott">MARRIOTT</span>
+          <span class="hotel-brand hilton">Hilton</span>
+          <span class="hotel-brand hyatt">HYATT</span>
+          <span class="hotel-brand radisson">Radisson</span>
+          <span class="hotel-brand sheraton">SHERATON</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section destinations-section" id="destinations">
+      <div class="section-heading">
+        <div><span class="eyebrow muted">وجهات تستحق الزيارة</span><h2>العالم بانتظارك <em>اكتشفه.</em></h2><p>من المدن النابضة بالحياة إلى الملاذات الهادئة، اختر وجهتك القادمة.</p></div>
+        <div class="slider-arrows"><button aria-label="السابق" id="prevDest">→</button><button aria-label="التالي" id="nextDest">←</button></div>
+      </div>
+      <div class="destination-grid" id="destinationGrid">
+        <a class="destination-card dest-dubai" href="#hotels"><div class="card-overlay"></div><div class="dest-info"><span>الإمارات العربية المتحدة</span><h3>دبي</h3><small>مدينة الأحلام والتجارب الفريدة <b>↙</b></small></div></a>
+        <a class="destination-card dest-paris" href="#hotels"><div class="card-overlay"></div><div class="dest-info"><span>فرنسا</span><h3>باريس</h3><small>سحر التفاصيل والرومانسية <b>↙</b></small></div></a>
+        <a class="destination-card dest-maldives" href="#hotels"><div class="card-overlay"></div><div class="dest-info"><span>جزر المالديف</span><h3>المالديف</h3><small>هدوء يشبه الحلم <b>↙</b></small></div></a>
+      </div>
+    </section>
+
+    <section class="offers-section" id="offers">
+      <div class="section offer-layout">
+        <div class="offer-intro"><span class="eyebrow dark-eyebrow">اختيارات هذا الموسم</span><h2>إقامة فاخرة<br><em>بأسعار أذكى.</em></h2><p>استمتع بإقامات مختارة بعناية وعروض حصرية تجعل كل رحلة أكثر تميزاً.</p><a class="text-link" href="#hotels">اكتشف جميع العروض <b>←</b></a></div>
+        <article class="offer-card offer-one"><div class="offer-photo"></div><span class="discount">خصم ٣٠٪</span><div class="offer-info"><span>دبي · الإمارات</span><h3>منتجع بإطلالة على البحر</h3><div class="price-row"><span>★ 4.9 <small>(120 تقييم)</small></span><strong>١٩٩$ <small>/ الليلة</small></strong></div></div></article>
+        <article class="offer-card offer-two"><div class="offer-photo"></div><span class="discount">خصم ٢٥٪</span><div class="offer-info"><span>المالديف</span><h3>فيلا فوق المياه</h3><div class="price-row"><span>★ 4.8 <small>(86 تقييم)</small></span><strong>٢٧٩$ <small>/ الليلة</small></strong></div></div></article>
+      </div>
+    </section>
+
+    <section class="section hotels-section" id="hotels">
+      <div class="section-heading">
+        <div><span class="eyebrow muted">إقامات اخترناها لك</span><h2>أماكن ستشعر فيها <em>وكأنك في بيتك.</em></h2><p>فنادق مميزة تجمع بين الراحة، الموقع الرائع، والتفاصيل المدروسة.</p></div>
+        <a class="outline-link" href="#booking">اعثر على فندقك <b>↙</b></a>
+      </div>
+      <div class="hotel-grid">
+        <article class="hotel-card"><div class="hotel-image hotel-a"><span class="hotel-tag">اختيار الضيوف</span><button class="favorite" aria-label="أضف للمفضلة">♡</button></div><div class="hotel-details"><div><span class="hotel-location">دبي، الإمارات</span><h3>فندق أزور باي الفاخر</h3></div><span class="rating">★ 4.9</span><div class="hotel-meta"><span>مسبح · واي فاي · إفطار</span><strong>١٨٥$ <small>/ ليلة</small></strong></div></div></article>
+        <article class="hotel-card"><div class="hotel-image hotel-b"><span class="hotel-tag">إطلالة ساحرة</span><button class="favorite" aria-label="أضف للمفضلة">♡</button></div><div class="hotel-details"><div><span class="hotel-location">سانتوريني، اليونان</span><h3>فندق وايت كليف</h3></div><span class="rating">★ 4.8</span><div class="hotel-meta"><span>إطلالة بحرية · سبا</span><strong>٢٣٠$ <small>/ ليلة</small></strong></div></div></article>
+        <article class="hotel-card"><div class="hotel-image hotel-c"><span class="hotel-tag">ملاذ هادئ</span><button class="favorite" aria-label="أضف للمفضلة">♡</button></div><div class="hotel-details"><div><span class="hotel-location">كيوتو، اليابان</span><h3>ريوكان ساكورا</h3></div><span class="rating">★ 4.9</span><div class="hotel-meta"><span>حديقة يابانية · مطعم</span><strong>١٦٥$ <small>/ ليلة</small></strong></div></div></article>
+      </div>
+    </section>
+
+    <section class="experience" id="about">
+      <div class="experience-bg"></div><div class="experience-glass">
+        <span class="eyebrow">أكثر من مجرد حجز</span><h2>رحلتك تستحق<br><em>تجربة استثنائية.</em></h2>
+        <p>نهتم بالتفاصيل الصغيرة حتى تتفرغ أنت لصناعة الذكريات الكبيرة. من لحظة البحث وحتى عودتك، نحن هنا لنجعل رحلتك أسهل.</p>
+        <div class="experience-points"><span>✧ <b>اختيارات موثوقة</b></span><span>◇ <b>حجز مرن</b></span><span>◎ <b>دعم على مدار الساعة</b></span></div>
+        <a href="#booking" class="primary-button">خطط لإقامتك <b>↙</b></a>
+      </div>
+    </section>
+
+    <section class="newsletter section">
+      <div class="newsletter-icon">✉</div><div><span class="eyebrow">رسالة صغيرة، عروض كبيرة</span><h2>ابقَ على اطلاع.</h2><p>اشترك في نشرتنا البريدية لتصلك أحدث الوجهات والعروض الحصرية.</p></div>
+      <form id="newsletterForm"><input type="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني" required><button type="submit">اشترك الآن <b>←</b></button></form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main"><div class="footer-brand"><a class="brand" href="#top"><span class="brand-mark">⌂</span><span>إقامة</span></a><p>كل رحلة جميلة تبدأ بإقامة<br>تشبهك. اكتشف العالم معنا.</p></div>
+      <div class="footer-col"><h4>اكتشف</h4><a href="#destinations">الوجهات</a><a href="#hotels">الفنادق</a><a href="#offers">العروض</a></div>
+      <div class="footer-col"><h4>مساعدتك</h4><a href="#about">من نحن</a><a href="#about">الأسئلة الشائعة</a><a href="#about">تواصل معنا</a></div>
+      <div class="footer-col"><h4>تابعنا</h4><div class="socials"><a href="#" aria-label="انستغرام">ig</a><a href="#" aria-label="فيسبوك">f</a><a href="#" aria-label="إكس">𝕏</a></div></div>
+    </div>
+    <div class="footer-bottom"><span>© ٢٠٢٦ إقامة. جميع الحقوق محفوظة.</span><span><a href="#">سياسة الخصوصية</a> · <a href="#">الشروط والأحكام</a></span></div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
