@@ -86,11 +86,12 @@ select {
   gap: 38px;
   color: #d5ddeb;
   font-size: 12px;
-  background: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  padding: 5px 0;
-  border-radius: 0;
+  background: rgba(151, 178, 209, 0.199);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 5px 20px;
+  border-radius: 30px;
+  transition: background 0.25s ease, backdrop-filter 0.25s ease, border-radius 0.25s ease, padding 0.25s ease;
 }
 .main-nav a {
   padding: 12px 0;
@@ -1204,4 +1205,29 @@ select {
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+}
+.site-header.scrolled .main-nav {
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+.nav-pills {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  background: rgba(151, 178, 209, 0.199);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 5px 20px;
+  border-radius: 30px;
+  transition: background 0.25s ease, backdrop-filter 0.25s ease, border-radius 0.25s ease, padding 0.25s ease;
+}
+.nav-pills a {
+  padding: 8px 15px;
+  transition: 0.25s;
+}
+.nav-pills a:hover {
+  color: white;
+  border-bottom: 1px solid #a9a6ff;
 }
