@@ -39,3 +39,12 @@ $('#newsletterForm').addEventListener('submit',event=>{
   if(email) showToast('شكراً لاشتراكك! سنرسل إليك أحدث العروض قريباً.');
   event.currentTarget.reset();
 });
+
+// Add a blurred backdrop to the whole navbar after leaving the hero.
+const siteHeader = $('.site-header');
+const heroSection = $('.hero');
+function updateHeaderOnScroll(){
+  siteHeader.classList.toggle('scrolled', window.scrollY >= heroSection.offsetHeight);
+}
+window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+updateHeaderOnScroll();
