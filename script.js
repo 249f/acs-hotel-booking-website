@@ -30,8 +30,10 @@ document.querySelectorAll('.favorite').forEach(button=>{
 
 // Destination controls gently shift focus between cards on smaller screens.
 const destGrid = $('#destinationGrid');
-$('#nextDest').addEventListener('click',()=>destGrid.scrollBy({left:-destGrid.clientWidth,behavior:'smooth'}));
-$('#prevDest').addEventListener('click',()=>destGrid.scrollBy({left:destGrid.clientWidth,behavior:'smooth'}));
+const nextDest = $('#nextDest');
+const prevDest = $('#prevDest');
+nextDest?.addEventListener('click',()=>destGrid.scrollBy({left:-destGrid.clientWidth,behavior:'smooth'}));
+prevDest?.addEventListener('click',()=>destGrid.scrollBy({left:destGrid.clientWidth,behavior:'smooth'}));
 
 $('#newsletterForm').addEventListener('submit',event=>{
   event.preventDefault();
