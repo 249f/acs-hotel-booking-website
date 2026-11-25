@@ -19,8 +19,8 @@ const cities = [
     description: 'خيارات إقامة وسط العاصمة وأحيائها الحيوية.',
     photos: [
       { src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvupAXX70YB_cQwaTD5ubrMM_I59YXbkuWWTl5ZmtdTg&s=10', alt: 'مشهد من مدينة الخرطوم', label: 'الخرطوم' },
-      { src: 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=80', alt: 'أفق مدينة عند الغروب', label: 'أفق المدينة' },
-      { src: 'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=80', alt: 'أضواء المدينة ليلاً', label: 'المدينة ليلاً' }
+      { src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnv-AvQyiN0hSW-bDoFujaDemfmjAQLgCLYsbOjbBkCw&s=10', alt: 'أفق مدينة عند الغروب', label: 'أفق المدينة' },
+      { src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxhi4z6oMH0e8p_tLULDPRvU1a3KbsyiCuldhQbSYnyA&s=10', alt: 'أضواء المدينة ليلاً', label: 'المدينة ليلاً' }
     ],
     hotels: [
       { name: 'فندق السلام', rating: '4.9', price: '165,000', amenities: 'حديقة · مطعم', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIs4050lanxJI1-fLRVrwRH6Ypj4z0ZUQt-4SStXV8Dg&s=10', alt: 'فندق السلام في الخرطوم', status: 'متاح للحجز', detailUrl: 'hotel.html' },
@@ -34,8 +34,8 @@ const cities = [
     description: 'اكتشف أمدرمان وأسواقها ومعالمها التاريخية.',
     photos: [
       { src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH_BmMPxLpEB6u7BzkL-ycsLypckv6BSIw4DaU5bPMMg&s=10', alt: 'مشهد لمدينة سودانية', label: 'أمدرمان' },
-      { src: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=80', alt: 'مبانٍ وأسواق المدينة', label: 'المدينة القديمة' },
-      { src: 'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=80', alt: 'أضواء المدينة عند المساء', label: 'أمسيات أمدرمان' }
+      { src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3APN7Txt7gYTPoT8HqJdCVdI-APRxTxRteLrR_0Du-g&s=10', alt: 'مبانٍ وأسواق المدينة', label: 'المدينة القديمة' },
+      { src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFBqNltVGbUQIKTSm3OtZKZPrS92oS7tQZJKMiHnphCw&s=10', alt: 'أضواء المدينة عند المساء', label: 'أمسيات أمدرمان' }
     ],
     hotels: []
   }
