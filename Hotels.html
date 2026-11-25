@@ -45,12 +45,7 @@
       </div>
 
       <div class="directory-controls">
-        <div class="city-tabs" role="group" aria-label="تصفية حسب المدينة">
-          <button class="city-tab" type="button" data-city="all" aria-pressed="false">كل المدن <span>٥</span></button>
-          <button class="city-tab" type="button" data-city="بورتسودان" aria-pressed="false">بورتسودان <span>٢</span></button>
-          <button class="city-tab active" type="button" data-city="الخرطوم" aria-pressed="true">الخرطوم <span>٣</span></button>
-          <button class="city-tab" type="button" data-city="أمدرمان" aria-pressed="false">أمدرمان <span>٠</span></button>
-        </div>
+        <div class="city-tabs" id="cityTabs" role="group" aria-label="تصفية حسب المدينة"></div>
         <label class="search-field">
           <span class="search-icon" aria-hidden="true">⌕</span>
           <input id="hotelSearch" type="search" placeholder="ابحث عن فندق أو مدينة" aria-label="ابحث عن فندق أو مدينة">
@@ -58,7 +53,9 @@
         </label>
       </div>
 
-      <div class="city-sections" id="citySections" aria-live="polite"></div>
+      <div class="city-sections" id="citySections" aria-live="polite">
+        <div class="empty-state" role="status"><h3>جاري تحميل الفنادق...</h3></div>
+      </div>
       <div class="empty-state" id="emptyState" hidden>
         <span class="empty-icon" aria-hidden="true">⌕</span>
         <h3>لا توجد فنادق مطابقة</h3>
@@ -75,6 +72,7 @@
     <small>© ٢٠٢٦ إقامة. جميع الحقوق محفوظة.</small>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
   <script src="Hotels.js"></script>
 </body>
 </html>
