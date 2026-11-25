@@ -749,6 +749,9 @@ select {
   line-height: 2;
   margin-top: 17px;
 }
+.footer-brand .brand-logo {
+  height: 38px;
+}
 .footer-col {
   display: flex;
   flex-direction: column;

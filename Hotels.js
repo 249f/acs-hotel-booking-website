@@ -78,6 +78,10 @@ function renderCity(city, hotels) {
         <span>${new Intl.NumberFormat('ar').format(hotels.length)} فنادق</span>
       </div>
       <div class="city-photo-strip" aria-label="صور من ${city.name}">${photos}</div>
+      <div class="city-hotels-heading" style = "margin-top: 5rem; margin-bottom: 1rem;">
+        <div><span class="eyebrow muted">خيارات الإقامة</span><h4>فنادق ${city.name}</h4></div>
+        <span>${new Intl.NumberFormat('ar').format(hotels.length)} فنادق متاحة</span>
+      </div>
       ${hotels.length ? `<div class="hotel-grid">${hotels.map(renderHotel).join('')}</div>` : '<div class="empty-state city-empty"><span class="empty-icon" aria-hidden="true">⌂</span><h3>لا توجد فنادق مضافة في هذه المدينة حالياً</h3><p>نعمل على إضافة خيارات إقامة جديدة قريباً.</p></div>'}
     </section>
   `;
