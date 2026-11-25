@@ -178,7 +178,8 @@ body.nav-open {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  color: var(--muted);
+  /* color: var(--muted); */
+  color: white;
   font-size: 10px;
   letter-spacing: 0.3px;
 }
@@ -588,7 +589,9 @@ body.nav-open {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(4, 15, 28, 0.22) 0%, rgba(4, 15, 28, 0.32) 70%, #061321 100%);
+  /* background: linear-gradient(180deg, rgba(4, 15, 28, 0.22) 0%, rgba(4, 15, 28, 0.32) 70%, #061321 100%); */
+  background: linear-gradient(180deg, rgba(4, 15, 28, 0.22) 0%, rgba(4, 15, 28, 0.32) 70%, #040e1a 100%);
+
 }
 .experience-glass {
   /* max-width: 540px; */
