@@ -500,7 +500,7 @@ select {
 }
 .hotel-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 22px;
 }
 .hotel-card {
@@ -1099,7 +1099,7 @@ select {
 .hotel-brands {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
 }
 .hotel-brand {
@@ -1121,6 +1121,16 @@ select {
 }
 .hotel-brand + .hotel-brand {
   border-inline-start: 1px solid rgba(255, 255, 255, 0.25);
+}
+.hotel-brand.real-hotel {
+  filter: none;
+}
+.hotel-brand.real-hotel img {
+  display: block;
+  width: auto;
+  max-width: 145px;
+  max-height: 42px;
+  object-fit: contain;
 }
 .hotel-brand.grandhotel {
   display: flex;
