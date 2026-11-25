@@ -66,7 +66,7 @@ button { color: inherit; }
 }
 .site-header.scrolled .main-nav { background: transparent; backdrop-filter: none; }
 .main-nav a { padding: 11px 0; font-size: 11px; transition: color 0.2s ease; }
-.main-nav a:hover { color: #c4c2ff; }
+.main-nav a:hover { color: white; }
 .header-action {
   padding: 12px 18px;
   border: 1px solid rgba(255, 255, 255, 0.35);
@@ -87,13 +87,13 @@ body.nav-open { overflow: hidden; }
 .breadcrumbs a:hover { color: white; }
 .breadcrumbs span:last-child { color: #c5ccda; }
 .heading-row { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-top: 27px; }
-.eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #c4c2ff; font-size: 9px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: 9px; }
 .eyebrow i, .booking-status i { width: 6px; height: 6px; border-radius: 50%; background: #87d7bd; box-shadow: 0 0 10px rgba(135, 215, 189, 0.65); }
 .heading-row h1 { margin: 9px 0 6px; font-size: 32px; font-weight: 500; }
 .verified { color: var(--lavender); font-size: 16px; vertical-align: 5px; }
 .hotel-location { display: flex; align-items: center; gap: 8px; margin: 0; color: #aab6c7; font-size: 10px; }
 .hotel-location > span { color: #c4c2ff; font-size: 18px; }
-.hotel-location a { margin-right: 7px; color: #c4c2ff; text-decoration: underline; text-underline-offset: 3px; }
+.hotel-location a { margin-right: 7px; color: #d5ddeb; text-decoration: underline; text-underline-offset: 3px; }
 .rating-block { min-width: 190px; display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: 10px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,0.035); }
 .rating-stars { grid-column: 1; grid-row: 1; color: var(--gold); font-size: 12px; letter-spacing: 1px; }
 .rating-block strong { grid-column: 2; grid-row: 1; font-size: 16px; font-weight: 600; }
@@ -124,10 +124,10 @@ body.nav-open { overflow: hidden; }
 .quick-fact small { color: var(--muted); font-size: 8px; }
 .content-section { padding-top: 33px; }
 .section-title { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
-.muted { color: #a4a8d9; }
+.muted { color: var(--muted); }
 .section-title h2 { margin: 8px 0 0; font-size: 22px; font-weight: 500; }
-.section-title h2 em { color: #b6b4ff; font-style: normal; }
-.section-index { color: rgba(196,194,255,.47); font-size: 11px; }
+.section-title h2 em { color: inherit; font-style: normal; }
+.section-index { color: rgba(158,172,189,.47); font-size: 11px; }
 .description { max-width: 720px; margin: 18px 0 21px; color: #aab6c7; font-size: 10px; line-height: 2.2; }
 .amenities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; }
 .amenities span { display: flex; align-items: center; gap: 9px; color: #d6deea; font-size: 9px; }
@@ -180,11 +180,11 @@ body.nav-open { overflow: hidden; }
 .price-summary > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 10px; color: #acb8c8; font-size: 8px; }
 .price-summary > div b { color: #e6ebf4; font-weight: 500; text-align: left; }
 .price-summary .total-row { margin: 13px 0 4px; color: white; font-size: 10px; }
-.total-row strong { color: #d0ccff; font-size: 19px; font-weight: 600; }
+.total-row strong { color: #f7f9ff; font-size: 19px; font-weight: 600; }
 .total-row strong small { font-size: 9px; font-weight: 400; }
 .price-disclaimer { display: block; margin-top: 8px; color: #8492a5; font-size: 7px; line-height: 1.8; }
 .contact-fields { padding-top: 1px; }
-.form-label { display: block; margin-bottom: 12px; color: #c9c6ff; font-size: 9px; }
+.form-label { display: block; margin-bottom: 12px; color: #d5ddeb; font-size: 9px; }
 .submit-button { width: 100%; display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 5px; padding: 14px 16px; border: 0; border-radius: 7px; color: white; background: linear-gradient(120deg, #8b87ef, #6d70d5); box-shadow: 0 8px 24px rgba(107,105,238,.18); font-size: 10px; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
 .submit-button:hover { transform: translateY(-2px); box-shadow: 0 11px 26px rgba(107,105,238,.3); }
 .submit-button b { font-size: 15px; }
@@ -194,7 +194,7 @@ body.nav-open { overflow: hidden; }
 .footer-brand { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; }
 .footer-brand img { width: auto; height: 29px; }
 .site-footer p { margin: 0; color: #9eacbd; font-size: 8px; }
-.site-footer > a:nth-of-type(2) { color: #c5c2ff; font-size: 8px; }
+.site-footer > a:nth-of-type(2) { color: #d5ddeb; font-size: 8px; }
 .site-footer > a:nth-of-type(2) b { margin-right: 7px; }
 .site-footer > small { grid-column: 1 / -1; padding-top: 12px; border-top: 1px solid var(--line); color: #8190a3; font-size: 7px; }
 
@@ -225,7 +225,7 @@ body.nav-open { overflow: hidden; }
   .menu-toggle span { display: block; width: 21px; height: 1px; background: white; }
   .main-nav { position: fixed; z-index: 1; top: 0; right: 0; bottom: 0; left: auto; width: min(86vw,350px); height: 100dvh; display: flex; align-items: stretch; justify-content: flex-start; gap: 5px; padding: 24px; border: 0; border-left: 1px solid var(--line); border-radius: 0; background: rgba(5,17,31,.98); box-shadow: -20px 0 55px rgba(0,0,0,.28); backdrop-filter: blur(22px); flex-direction: column; transform: translateX(105%); visibility: hidden; transition: transform .28s ease, visibility 0s linear .28s; }
   .main-nav.open { transform: translateX(0); visibility: visible; transition: transform .28s ease, visibility 0s; }
-  .nav-drawer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); color: #c4c2ff; font-size: 11px; }
+  .nav-drawer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); color: #d5ddeb; font-size: 11px; }
   .nav-close { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; color: white; background: rgba(255,255,255,.05); font-size: 22px; cursor: pointer; }
   .main-nav a { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 12px; }
   .site-header.scrolled .main-nav { background: rgba(5,17,31,.98); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }

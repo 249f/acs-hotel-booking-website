@@ -205,7 +205,7 @@ body.nav-open {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  color: #c3c9ff;
+  color: var(--muted);
   font-size: 10px;
   letter-spacing: 0.3px;
 }
@@ -228,7 +228,7 @@ body.nav-open {
 .offer-intro h2 em,
 .experience h2 em {
   font-style: normal;
-  color: #b6b4ff;
+  color: inherit;
 }
 .hero-copy {
   color: #d0d8e6;
@@ -282,7 +282,7 @@ body.nav-open {
 }
 .trust-item > b {
   font-size: 25px;
-  color: #c4c2ff;
+  color: inherit;
 }
 .trust-item span {
   display: flex;
@@ -309,7 +309,7 @@ body.nav-open {
   margin-bottom: 35px;
 }
 .muted {
-  color: #a4a8d9;
+  color: var(--muted);
 }
 .section-heading h2 {
   font-size: clamp(25px, 3vw, 38px);
@@ -394,7 +394,7 @@ body.nav-open {
 }
 .dest-info small b {
   margin-right: 8px;
-  color: #b8b5ff;
+  color: inherit;
 }
 .offers-section {
   background: linear-gradient(120deg, #eff1ff, #dfe7f7 65%, #e9eaff);
@@ -411,7 +411,7 @@ body.nav-open {
   padding-bottom: 75px;
 }
 .dark-eyebrow {
-  color: #7775b8;
+  color: #66758b;
 }
 .offer-intro h2 {
   font-size: 34px;
@@ -420,7 +420,7 @@ body.nav-open {
   margin: 15px 0;
 }
 .offer-intro h2 em {
-  color: #7778c9;
+  color: inherit;
 }
 .offer-intro p {
   color: #66758b;
@@ -674,7 +674,7 @@ body.nav-open {
   display: flex;
   gap: 22px;
   margin: 25px 0;
-  color: #c1beff;
+  color: #d0d8e6;
   font-size: 17px;
 }
 .experience-points span {
@@ -926,7 +926,7 @@ body.nav-open {
     margin-bottom: 20px;
     padding-bottom: 18px;
     border-bottom: 1px solid var(--line);
-    color: #c4c2ff;
+    color: #d5ddeb;
     font-size: 11px;
   }
   .nav-close {
