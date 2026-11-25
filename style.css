@@ -520,15 +520,7 @@ select {
   background-position: center;
   position: relative;
 }
-.hotel-a {
-  background-image: url("https://www.marinahotelportsudan.com/assets/IMG_5262-DEBpNDGn.webp");
-}
-.hotel-b {
-  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxmj0J_4be1SRTQJZgoxFYhSkZGit0DqPxfh0BlEYykg&s=10");
-}
-.hotel-c {
-  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIs4050lanxJI1-fLRVrwRH6Ypj4z0ZUQt-4SStXV8Dg&s=10");
-}
+
 .hotel-image:after {
   content: "";
   position: absolute;
