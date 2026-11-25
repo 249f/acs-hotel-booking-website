@@ -45,7 +45,7 @@ const citySections = document.querySelector('#citySections');
 const hotelSearch = document.querySelector('#hotelSearch');
 const emptyState = document.querySelector('#emptyState');
 const hotelCount = document.querySelector('#hotelCount');
-let activeCity = 'all';
+let activeCity = 'الخرطوم';
 
 function renderHotel(hotel) {
   return `
@@ -97,7 +97,12 @@ function renderDirectory() {
     .filter(({ city, hotels }) => !query || city.name.toLocaleLowerCase('ar').includes(query) || hotels.length > 0);
 
   const resultCount = matchingCities.reduce((count, item) => count + item.hotels.length, 0);
-  citySections.innerHTML = matchingCities.map(({ city, hotels }) => renderCity(city, hotels)).join('');
+  if (activeCity === 'all') {
+    const allHotels = matchingCities.flatMap(({ hotels }) => hotels);
+    citySections.innerHTML = allHotels.length ? `<div class="hotel-grid">${allHotels.map(renderHotel).join('')}</div>` : '';
+  } else {
+    citySections.innerHTML = matchingCities.map(({ city, hotels }) => renderCity(city, hotels)).join('');
+  }
   emptyState.hidden = matchingCities.length > 0;
   hotelCount.textContent = `${new Intl.NumberFormat('ar').format(resultCount)} فنادق متاحة`;
   citySections.querySelectorAll('img').forEach((image) => {
@@ -124,10 +129,10 @@ document.querySelectorAll('.city-tab').forEach((tab) => {
 
 hotelSearch.addEventListener('input', renderDirectory);
 document.querySelector('#clearFilters').addEventListener('click', () => {
-  activeCity = 'all';
+  activeCity = 'الخرطوم';
   hotelSearch.value = '';
   document.querySelectorAll('.city-tab').forEach((tab) => {
-    const isActive = tab.dataset.city === 'all';
+    const isActive = tab.dataset.city === 'الخرطوم';
     tab.classList.toggle('active', isActive);
     tab.setAttribute('aria-pressed', String(isActive));
   });
