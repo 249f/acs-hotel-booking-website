@@ -33,23 +33,6 @@ input,
 select {
   font: inherit;
 }
-.page-glow {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background:
-    radial-gradient(
-      ellipse at 12% 25%,
-      rgba(62, 100, 157, 0.17),
-      transparent 38%
-    ),
-    radial-gradient(
-      ellipse at 90% 70%,
-      rgba(104, 83, 174, 0.12),
-      transparent 34%
-    );
-}
 .site-header {
   height: 82px;
   padding: 0 6%;
@@ -173,17 +156,7 @@ body.nav-open {
 }
 .hero-shade {
   z-index: -1;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(5, 15, 30, 0.56) 0%,
-      rgba(5, 17, 31, 0.12) 28%,
-      rgba(5, 18, 31, 0.22) 53%,
-      rgba(6, 19, 33, 0.78) 82%,
-      #061321 100%
-    ),
-    linear-gradient(90deg, rgba(5, 15, 30, 0.32), transparent 65%),
-    linear-gradient(270deg, rgba(5, 15, 30, 0.42), transparent 65%);
+  background: rgba(5, 15, 30, 0.32);
 }
 .hero:after {
   content: "";
@@ -214,7 +187,6 @@ body.nav-open {
   height: 6px;
   border-radius: 50%;
   background: #9d9aff;
-  box-shadow: 0 0 12px #9d9aff;
 }
 .hero h1 {
   font-size: clamp(38px, 5.4vw, 68px);
@@ -239,19 +211,17 @@ body.nav-open {
 .search-button,
 .primary-button {
   border: 0;
-  background: linear-gradient(130deg, #aaa4ff, #6e70f2);
+  background: #263b50;
   color: white;
-  border-radius: 15px;
+  border-radius: 8px;
   padding: 17px 25px;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 8px 25px rgba(107, 105, 238, 0.28);
-  transition: 0.25s;
+  transition: background-color 0.2s ease;
 }
 .search-button:hover,
 .primary-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(107, 105, 238, 0.4);
+  background: #314a61;
 }
 .hero-bottom {
   width: min(1000px, 100%);
@@ -262,13 +232,7 @@ body.nav-open {
   padding: 22px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(9, 25, 44, 0.25),
-    transparent
-  );
-  backdrop-filter: blur(10px);
+  background: none;
 }
 .trust-item {
   display: flex;
@@ -337,7 +301,7 @@ body.nav-open {
   transition: 0.2s;
 }
 .slider-arrows button:hover {
-  background: #8580ff;
+  background: #314a61;
 }
 .destination-grid {
   display: grid;
@@ -368,9 +332,7 @@ body.nav-open {
 .card-overlay {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, transparent 35%, rgba(4, 13, 25, 0.88) 100%),
-    linear-gradient(0deg, rgba(4, 13, 25, 0.13), rgba(4, 13, 25, 0.03));
+  background: rgba(4, 13, 25, 0.42);
 }
 .dest-info {
   position: absolute;
@@ -397,7 +359,7 @@ body.nav-open {
   color: inherit;
 }
 .offers-section {
-  background: linear-gradient(120deg, #eff1ff, #dfe7f7 65%, #e9eaff);
+  background: #e6ebf0;
   color: #122238;
   position: relative;
   overflow: hidden;
@@ -442,7 +404,6 @@ body.nav-open {
   position: relative;
   border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 14px 35px rgba(23, 43, 75, 0.16);
   color: white;
 }
 .offer-photo {
@@ -450,10 +411,7 @@ body.nav-open {
   inset: 0;
   background-size: cover;
   background-position: center;
-  transition: transform 0.5s;
-}
-.offer-card:hover .offer-photo {
-  transform: scale(1.06);
+  transition: none;
 }
 .offer-one .offer-photo {
   background-image: url("https://dynamic-media-cdn.tripadvisor.com/media/photo-o/28/b8/b7/42/capti_r.jpg?w=800&h=800&s=1");
@@ -465,11 +423,7 @@ body.nav-open {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(5, 18, 34, 0.05) 25%,
-    rgba(5, 18, 34, 0.88)
-  );
+  background: rgba(5, 18, 34, 0.46);
 }
 .discount {
   position: absolute;
@@ -480,7 +434,6 @@ body.nav-open {
   padding: 8px 13px;
   border-radius: 30px;
   font-size: 10px;
-  backdrop-filter: blur(10px);
 }
 .offer-info {
   position: absolute;
@@ -549,12 +502,7 @@ body.nav-open {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(4, 12, 22, 0.2),
-    transparent 45%,
-    rgba(4, 12, 22, 0.2)
-  );
+  background: rgba(4, 12, 22, 0.18);
 }
 .hotel-tag {
   position: absolute;
@@ -564,7 +512,6 @@ body.nav-open {
   padding: 7px 11px;
   border-radius: 20px;
   background: rgba(8, 22, 39, 0.55);
-  backdrop-filter: blur(10px);
   font-size: 9px;
 }
 .favorite {
@@ -641,23 +588,14 @@ body.nav-open {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(4, 15, 28, 0.15),
-      rgba(4, 15, 28, 0.82) 55%,
-      rgba(4, 15, 28, 0.88)
-    ),
-    linear-gradient(0deg, rgba(4, 15, 28, 0.55), transparent);
+  background: linear-gradient(180deg, rgba(4, 15, 28, 0.22) 0%, rgba(4, 15, 28, 0.32) 70%, #061321 100%);
 }
 .experience-glass {
   /* max-width: 540px; */
   padding: 42px;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 25px;
-  background: rgba(219, 231, 255, 0.13);
-  backdrop-filter: blur(23px);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.16);
+  border-radius: 8px;
+  background: rgba(6, 19, 33, 0.88);
 }
 .experience h2 {
   font-size: 37px;
@@ -902,9 +840,8 @@ body.nav-open {
     border: 0;
     border-left: 1px solid var(--line);
     border-radius: 0;
-    background: rgba(5, 17, 31, 0.98);
+    background: #061321;
     backdrop-filter: blur(22px);
-    box-shadow: -20px 0 55px rgba(0, 0, 0, 0.28);
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
@@ -1177,7 +1114,6 @@ body.nav-open {
   white-space: nowrap;
   padding: 0 8px;
   text-align: center;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
   filter: grayscale(1);
 }
 .hotel-brand + .hotel-brand {
@@ -1337,7 +1273,7 @@ body.nav-open {
     background: rgba(5, 17, 31, 0.98);
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
-    box-shadow: -20px 0 55px rgba(0, 0, 0, 0.28);
+    box-shadow: none;
   }
 }
 .nav-pills {

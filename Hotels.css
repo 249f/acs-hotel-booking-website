@@ -12,7 +12,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 body { margin: 0; overflow-x: hidden; background: var(--navy); color: var(--ink); font-family: "Alexandria", sans-serif; font-size: 13px; }
 a { color: inherit; text-decoration: none; }
 button, input { font: inherit; }
-.page-glow { position: fixed; z-index: -1; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 87% 35%, rgba(84,99,151,.14), transparent 38%), radial-gradient(ellipse at 12% 78%, rgba(106,80,148,.1), transparent 34%); }
 .page-shell { width: min(1320px, 100% - 12%); margin-inline: auto; }
 
 .site-header { position: fixed; z-index: 20; inset: 0 0 auto; height: 82px; padding: 0 6%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid transparent; transition: background .25s ease, backdrop-filter .25s ease, border-color .25s ease; }
@@ -34,10 +33,11 @@ body.nav-open { overflow: hidden; }
 
 .directory-hero { position: relative; min-height: 480px; display: flex; align-items: center; isolation: isolate; overflow: hidden; }
 .hero-backdrop { position: absolute; z-index: -2; inset: 0; background: url("assets/hero-resort1.png") center 48% / cover no-repeat; transform: scale(1.015); }
-.directory-hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(4,14,27,.2), rgba(4,14,27,.72) 58%, rgba(4,14,27,.88)), linear-gradient(0deg, var(--navy), transparent 48%, rgba(4,14,27,.22)); }
+.directory-hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: rgba(4,14,27,.42); }
+.directory-hero::after { content: ""; position: absolute; z-index: -1; right: 0; bottom: -1px; left: 0; height: 150px; background: linear-gradient(180deg, transparent, var(--navy)); pointer-events: none; }
 .hero-content { padding-top: 67px; animation: rise-in .7s ease both; }
 .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: 9px; }
-.eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: #a4a0ff; box-shadow: 0 0 12px #9d9aff; }
+.eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: #a4a0ff; }
 .hero-content h1 { margin: 17px 0 10px; font-size: clamp(38px, 5vw, 58px); line-height: 1.4; font-weight: 500; }
 .hero-content h1 em { color: inherit; font-style: normal; }
 .hero-content p { max-width: 430px; margin: 0; color: #d0d8e6; font-size: 11px; line-height: 2; }
@@ -76,7 +76,7 @@ body.nav-open { overflow: hidden; }
 .city-photo { position: relative; min-width: 0; height: 220px; overflow: hidden; border-radius: 7px; background: #10243a; }
 .city-photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.82); transition: transform .45s ease; }
 .city-photo:hover img { transform: scale(1.04); }
-.city-photo::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgba(4,13,25,.68)); pointer-events: none; }
+.city-photo::after { content: ""; position: absolute; inset: 0; background: rgba(4,13,25,.2); pointer-events: none; }
 .city-photo span { position: absolute; z-index: 1; right: 13px; bottom: 10px; color: white; font-size: 8px; }
 .city-hotels-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin: 0 0 13px; padding-top: 15px; border-top: 1px solid var(--line); }
 .city-hotels-heading h4 { margin: 5px 0 0; font-size: 13px; font-weight: 500; }
@@ -87,8 +87,9 @@ body.nav-open { overflow: hidden; }
 .hotel-image { position: relative; height: 220px; overflow: hidden; background: #14283d; }
 .hotel-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
 .hotel-card:hover .hotel-image img { transform: scale(1.04); }
-.hotel-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,12,22,.15), transparent 45%, rgba(4,12,22,.25)); pointer-events: none; }
-.hotel-tag { position: absolute; z-index: 1; top: 13px; right: 13px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.16); border-radius: 20px; background: rgba(8,22,39,.63); backdrop-filter: blur(10px); font-size: 8px; }
+.hotel-image::after { content: ""; position: absolute; inset: 0; background: rgba(4,12,22,.18); pointer-events: none; }
+.hotel-tag { position: absolute; z-index: 1; top: 13px; right: 13px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.16); border-radius: 20px; background: rgba(8,22,39,.78); font-size: 8px; }
+.hotel-tag { position: absolute; z-index: 1; top: 13px; right: 13px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.16); border-radius: 20px; background: rgba(8,22,39,.63); font-size: 8px; }
 .hotel-details { padding: 16px 17px 17px; }
 .hotel-details-top { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
 .hotel-location { color: #c7c9da; font-size: 8px; }
@@ -132,7 +133,7 @@ body.nav-open { overflow: hidden; }
   .brand img { height: 38px; }
   .menu-toggle { order: 3; display: flex; flex-direction: column; gap: 5px; padding: 10px; border: 0; background: transparent; cursor: pointer; }
   .menu-toggle span { display: block; width: 21px; height: 1px; background: white; }
-  .main-nav { position: fixed; z-index: 1; top: 0; right: 0; bottom: 0; left: auto; width: min(86vw,350px); height: 100dvh; display: flex; align-items: stretch; justify-content: flex-start; gap: 5px; padding: 24px; border: 0; border-left: 1px solid var(--line); border-radius: 0; background: rgba(5,17,31,.98); box-shadow: -20px 0 55px rgba(0,0,0,.28); backdrop-filter: blur(22px); flex-direction: column; transform: translateX(105%); visibility: hidden; transition: transform .28s ease, visibility 0s linear .28s; }
+  .main-nav { position: fixed; z-index: 1; top: 0; right: 0; bottom: 0; left: auto; width: min(86vw,350px); height: 100dvh; display: flex; align-items: stretch; justify-content: flex-start; gap: 5px; padding: 24px; border: 0; border-left: 1px solid var(--line); border-radius: 0; background: #061321; backdrop-filter: blur(22px); flex-direction: column; transform: translateX(105%); visibility: hidden; transition: transform .28s ease, visibility 0s linear .28s; }
   .main-nav.open { transform: translateX(0); visibility: visible; transition: transform .28s ease, visibility 0s; }
   .nav-drawer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); color: #d5ddeb; font-size: 11px; }
   .nav-close { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; color: white; background: rgba(255,255,255,.05); font-size: 22px; cursor: pointer; }
@@ -141,7 +142,7 @@ body.nav-open { overflow: hidden; }
   .header-action { margin-inline-start: auto; margin-inline-end: 5px; padding: 10px 12px; font-size: 8px; }
   .directory-hero { min-height: 410px; }
   .hero-backdrop { background-position: 57% center; }
-  .directory-hero::before { background: linear-gradient(90deg, rgba(4,14,27,.28), rgba(4,14,27,.66) 58%, rgba(4,14,27,.84)), linear-gradient(0deg, var(--navy), transparent 55%); }
+  .directory-hero::before { background: rgba(4,14,27,.42); }
   .hero-content { padding-top: 55px; }
   .hero-content h1 { font-size: 38px; }
   .hero-content p { max-width: 300px; font-size: 9px; }
