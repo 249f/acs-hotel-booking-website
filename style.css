@@ -521,13 +521,13 @@ select {
   position: relative;
 }
 .hotel-a {
-  background-image: url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85");
+  background-image: url("https://www.marinahotelportsudan.com/assets/IMG_5262-DEBpNDGn.webp");
 }
 .hotel-b {
-  background-image: url("https://images.unsplash.com/photo-1600608421741-68228b76b6df?auto=format&fit=crop&w=900&q=85");
+  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxmj0J_4be1SRTQJZgoxFYhSkZGit0DqPxfh0BlEYykg&s=10");
 }
 .hotel-c {
-  background-image: url("https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85");
+  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIs4050lanxJI1-fLRVrwRH6Ypj4z0ZUQt-4SStXV8Dg&s=10");
 }
 .hotel-image:after {
   content: "";
