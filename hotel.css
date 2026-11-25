@@ -77,6 +77,10 @@ button { color: inherit; }
 .header-action:hover { color: var(--navy); background: white; }
 .header-action span { margin-right: 9px; }
 .menu-toggle { display: none; }
+.nav-drawer-head { display: none; }
+.nav-backdrop { position: fixed; z-index: 19; inset: 0; border: 0; background: rgba(1,8,16,.66); backdrop-filter: blur(3px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s ease, visibility 0s linear .25s; }
+.nav-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .25s ease; }
+body.nav-open { overflow: hidden; }
 
 .hotel-heading { padding-top: 126px; padding-bottom: 24px; }
 .breadcrumbs { display: flex; align-items: center; gap: 11px; color: #8d9bad; font-size: 9px; }
@@ -219,9 +223,12 @@ button { color: inherit; }
   .brand img { height: 38px; }
   .menu-toggle { order: 3; display: flex; flex-direction: column; gap: 5px; padding: 10px; border: 0; background: transparent; cursor: pointer; }
   .menu-toggle span { display: block; width: 21px; height: 1px; background: white; }
-  .main-nav { display: none; position: absolute; top: 67px; right: 0; left: 0; align-items: stretch; gap: 5px; padding: 16px 22px 19px; border-radius: 0; border-bottom: 1px solid var(--line); background: rgba(5,17,31,.97); flex-direction: column; }
-  .main-nav.open { display: flex; }
-  .main-nav a { padding: 11px 0; }
+  .main-nav { position: fixed; z-index: 1; top: 0; right: 0; bottom: 0; left: auto; width: min(86vw,350px); height: 100dvh; display: flex; align-items: stretch; justify-content: flex-start; gap: 5px; padding: 24px; border: 0; border-left: 1px solid var(--line); border-radius: 0; background: rgba(5,17,31,.98); box-shadow: -20px 0 55px rgba(0,0,0,.28); backdrop-filter: blur(22px); flex-direction: column; transform: translateX(105%); visibility: hidden; transition: transform .28s ease, visibility 0s linear .28s; }
+  .main-nav.open { transform: translateX(0); visibility: visible; transition: transform .28s ease, visibility 0s; }
+  .nav-drawer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); color: #c4c2ff; font-size: 11px; }
+  .nav-close { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; color: white; background: rgba(255,255,255,.05); font-size: 22px; cursor: pointer; }
+  .main-nav a { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 12px; }
+  .site-header.scrolled .main-nav { background: rgba(5,17,31,.98); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
   .header-action { margin-inline-start: auto; margin-inline-end: 5px; padding: 10px 12px; font-size: 8px; }
   .hotel-heading { padding-top: 95px; padding-bottom: 18px; }
   .breadcrumbs { gap: 7px; font-size: 8px; }

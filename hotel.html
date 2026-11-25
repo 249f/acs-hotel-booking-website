@@ -18,13 +18,15 @@
     <a class="brand" href="index.html" aria-label="إقامة - الرئيسية"><img src="assets/logo/logo.png" alt="إقامة"></a>
     <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
     <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
-         <a href="index.html">الرئيسية</a>
+      <div class="nav-drawer-head"><span>القائمة</span><button class="nav-close" type="button" aria-label="إغلاق القائمة">×</button></div>
+      <a href="index.html">الرئيسية</a>
       <a class="active" href="Hotels.html" aria-current="page">الفنادق</a>
       <a href="index.html#offers">العروض</a>
       <a href="index.html#about">من نحن</a>
     </nav>
     <a class="header-action" href="#booking">احجز الان <span>↙</span></a>
   </header>
+  <button class="nav-backdrop" type="button" aria-label="إغلاق القائمة" tabindex="-1"></button>
 
   <main>
     <section class="hotel-heading page-shell" aria-labelledby="hotelName">

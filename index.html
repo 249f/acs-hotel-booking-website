@@ -16,12 +16,14 @@
   <div class="page-glow"></div>
   <header class="site-header" id="top">
     <a class="brand" href="#top" aria-label="إقامة - الرئيسية"><img class="brand-logo" src="assets/logo/logo.png" alt="إقامة"></a>
-    <button class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span></button>
-    <nav class="main-nav">
+    <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
+    <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
+      <div class="nav-drawer-head"><span>القائمة</span><button class="nav-close" type="button" aria-label="إغلاق القائمة">×</button></div>
       <a class="active" href="#top">الرئيسية</a><a href="Hotels.html">الفنادق</a><a href="#offers">العروض</a><a href="#about">من نحن</a>
     </nav>
     <a class="header-action" href="Hotels.html">احجز الان <span>↗</span></a>
   </header>
+  <button class="nav-backdrop" type="button" aria-label="إغلاق القائمة" tabindex="-1"></button>
 
   <main>
     <section class="hero" id="booking">

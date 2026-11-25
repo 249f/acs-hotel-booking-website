@@ -150,14 +150,22 @@ updateHeaderOnScroll();
 
 const menuToggle = document.querySelector('.menu-toggle');
 const mainNav = document.querySelector('#mainNav');
-menuToggle.addEventListener('click', () => {
-  const isOpen = mainNav.classList.toggle('open');
+const navBackdrop = document.querySelector('.nav-backdrop');
+function setNavigationOpen(isOpen) {
+  mainNav.classList.toggle('open', isOpen);
+  navBackdrop.classList.toggle('open', isOpen);
+  document.body.classList.toggle('nav-open', isOpen);
   menuToggle.setAttribute('aria-expanded', String(isOpen));
-});
+}
+menuToggle.addEventListener('click', () => setNavigationOpen(!mainNav.classList.contains('open')));
+document.querySelector('.nav-close').addEventListener('click', () => setNavigationOpen(false));
+navBackdrop.addEventListener('click', () => setNavigationOpen(false));
 mainNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-  mainNav.classList.remove('open');
-  menuToggle.setAttribute('aria-expanded', 'false');
+  setNavigationOpen(false);
 }));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && mainNav.classList.contains('open')) setNavigationOpen(false);
+});
 
 const imageDialog = document.querySelector('#imageDialog');
 const dialogImage = document.querySelector('#dialogImage');

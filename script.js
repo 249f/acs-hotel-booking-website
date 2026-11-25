@@ -10,14 +10,21 @@ function showToast(message){
 
 // Mobile navigation
 const menuToggle = $('.menu-toggle');
-menuToggle.addEventListener('click',()=>{
-  const isOpen = $('.main-nav').classList.toggle('open');
+const mainNav = $('#mainNav');
+const navBackdrop = $('.nav-backdrop');
+function setNavigationOpen(isOpen) {
+  mainNav.classList.toggle('open', isOpen);
+  navBackdrop.classList.toggle('open', isOpen);
+  document.body.classList.toggle('nav-open', isOpen);
   menuToggle.setAttribute('aria-expanded', String(isOpen));
+}
+menuToggle.addEventListener('click',()=>setNavigationOpen(!mainNav.classList.contains('open')));
+$('.nav-close').addEventListener('click',()=>setNavigationOpen(false));
+navBackdrop.addEventListener('click',()=>setNavigationOpen(false));
+mainNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setNavigationOpen(false)));
+document.addEventListener('keydown',event=>{
+  if(event.key === 'Escape' && mainNav.classList.contains('open')) setNavigationOpen(false);
 });
-document.querySelectorAll('.main-nav a').forEach(link=>link.addEventListener('click',()=>{
-  $('.main-nav').classList.remove('open');
-  menuToggle.setAttribute('aria-expanded','false');
-}));
 
 // Favorite buttons
 document.querySelectorAll('.favorite').forEach(button=>{
@@ -35,7 +42,7 @@ const prevDest = $('#prevDest');
 nextDest?.addEventListener('click',()=>destGrid.scrollBy({left:-destGrid.clientWidth,behavior:'smooth'}));
 prevDest?.addEventListener('click',()=>destGrid.scrollBy({left:destGrid.clientWidth,behavior:'smooth'}));
 
-$('#newsletterForm').addEventListener('submit',event=>{
+$('#newsletterForm')?.addEventListener('submit',event=>{
   event.preventDefault();
   const email = event.currentTarget.querySelector('input').value.trim();
   if(email) showToast('شكراً لاشتراكك! سنرسل إليك أحدث العروض قريباً.');
@@ -46,7 +53,7 @@ $('#newsletterForm').addEventListener('submit',event=>{
 const siteHeader = $('.site-header');
 const heroSection = $('.hero');
 function updateHeaderOnScroll(){
-  siteHeader.classList.toggle('scrolled', window.scrollY >= heroSection.offsetHeight);
+  siteHeader.classList.toggle('scrolled', window.scrollY > 24);
 }
 window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
 updateHeaderOnScroll();
