@@ -1270,3 +1270,9 @@ select {
   color: white;
   border-bottom: 1px solid #a9a6ff;
 }
+.destinations-section {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  background: #061321;
+}
