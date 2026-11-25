@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071525">
+  <meta name="description" content="تصفح الفنادق المتاحة في السودان وابحث حسب المدينة أو اسم الفندق.">
+  <link rel="icon" type="image/png" href="assets/logo/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Hotels.css">
+  <title>فنادق السودان | إقامة</title>
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="إقامة - الرئيسية"><img src="assets/logo/logo.png" alt="إقامة"></a>
+    <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
+    <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="index.html#destinations">الوجهات</a>
+      <a class="active" href="Hotels.html" aria-current="page">الفنادق</a>
+      <a href="index.html#offers">العروض</a>
+      <a href="index.html#about">من نحن</a>
+    </nav>
+    <a class="header-action" href="#hotelDirectory">اعثر على فندق <span>↙</span></a>
+  </header>
+
+  <main>
+    <section class="directory-hero">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-content page-shell">
+        <span class="eyebrow"><i></i> إقامتك القادمة تبدأ هنا</span>
+        <h1>فنادق السودان<br><em>اختر وجهتك.</em></h1>
+        <p>من أجواء العاصمة إلى شاطئ البحر الأحمر، اكتشف مكاناً يناسب رحلتك.</p>
+        <a class="hero-scroll" href="#hotelDirectory"><span>اكتشف الفنادق</span><b aria-hidden="true">↓</b></a>
+      </div>
+    </section>
+
+    <section class="directory-section page-shell" id="hotelDirectory">
+      <div class="section-heading">
+        <div><span class="eyebrow muted">قائمة فنادقنا</span><h2>تصفح جميع الفنادق <em>من مكانك.</em></h2><p>اختر المدينة أو ابحث عن الفندق المناسب لإقامتك.</p></div>
+        <span class="hotel-count" id="hotelCount" aria-live="polite"></span>
+      </div>
+
+      <div class="directory-controls">
+        <div class="city-tabs" role="group" aria-label="تصفية حسب المدينة">
+          <button class="city-tab active" type="button" data-city="all" aria-pressed="true">كل المدن <span>٥</span></button>
+          <button class="city-tab" type="button" data-city="بورتسودان" aria-pressed="false">بورتسودان <span>٢</span></button>
+          <button class="city-tab" type="button" data-city="الخرطوم" aria-pressed="false">الخرطوم <span>٣</span></button>
+          <button class="city-tab" type="button" data-city="أمدرمان" aria-pressed="false">أمدرمان <span>٠</span></button>
+        </div>
+        <label class="search-field">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="hotelSearch" type="search" placeholder="ابحث عن فندق أو مدينة" aria-label="ابحث عن فندق أو مدينة">
+          <kbd>⌘ K</kbd>
+        </label>
+      </div>
+
+      <div class="city-sections" id="citySections" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <span class="empty-icon" aria-hidden="true">⌕</span>
+        <h3>لا توجد فنادق مطابقة</h3>
+        <p>جرّب البحث باسم آخر أو اختر مدينة مختلفة.</p>
+        <button type="button" id="clearFilters">عرض كل الفنادق</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html"><img src="assets/logo/logo.png" alt="إقامة"><span>إقامة</span></a>
+    <p>كل رحلة جميلة تبدأ بإقامة تشبهك.</p>
+    <a href="index.html#destinations">اكتشف وجهات السودان <b aria-hidden="true">←</b></a>
+    <small>© ٢٠٢٦ إقامة. جميع الحقوق محفوظة.</small>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="Hotels.js"></script>
+</body>
+</html>
