@@ -1099,7 +1099,7 @@ select {
 .hotel-brands {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: center;
 }
 .hotel-brand {
@@ -1159,6 +1159,19 @@ select {
   font-size: 15px;
   letter-spacing: 2px;
 }
+.hotel-brand.corinthia {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  filter: none;
+}
+.hotel-brand.corinthia img {
+  display: block;
+  width: auto;
+  max-width: 145px;
+  max-height: 42px;
+  object-fit: contain;
+}
 .hero-content {
   position: relative;
   z-index: 1;
@@ -1188,7 +1201,7 @@ select {
     font-size: 8px;
   }
   .hotel-brands {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .hotel-brand {
     font-size: 11px;
