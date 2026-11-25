@@ -333,13 +333,13 @@ select {
   transform: translateY(-7px);
 }
 .dest-dubai {
-  background-image: url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=85");
+  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvupAXX70YB_cQwaTD5ubrMM_I59YXbkuWWTl5ZmtdTg&s=10");
 }
 .dest-paris {
-  background-image: url("https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1000&q=85");
+  background-image: url("https://media-cdn.tripadvisor.com/media/photo-s/06/de/91/ff/sanganeb-national-park.jpg");
 }
 .dest-maldives {
-  background-image: url("https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1000&q=85");
+  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH_BmMPxLpEB6u7BzkL-ycsLypckv6BSIw4DaU5bPMMg&s=10");
 }
 .card-overlay {
   position: absolute;
@@ -432,10 +432,10 @@ select {
   transform: scale(1.06);
 }
 .offer-one .offer-photo {
-  background-image: url("https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=85");
+  background-image: url("https://dynamic-media-cdn.tripadvisor.com/media/photo-o/15/e9/2f/af/hotel.jpg?w=1200&h=1200&s=1");
 }
 .offer-two .offer-photo {
-  background-image: url("https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1000&q=85");
+  background-image: url("https://ak-d.tripcdn.com/images/200k1e000001fmwff6A3B_R_960_660_R5_D.jpg");
 }
 .offer-card:after {
   content: "";
