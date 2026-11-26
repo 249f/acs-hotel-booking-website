@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="hotel.css">
+  <link rel="stylesheet" href="hotel.css?v=map-action-layout">
   <title>فندق مارينا | إقامة</title>
 </head>
 <body>
@@ -34,7 +34,10 @@
         <div>
           <!-- <span class="eyebrow"><i></i> إقامة على ساحل البحر الأحمر</span> -->
           <h1 id="hotelName">جاري تحميل الفندق...</h1>
-          <p class="hotel-location"><span aria-hidden="true">⌖</span> <span id="hotelLocation"></span> <a class="location-action" id="hotelLocationLink" target="_blank" rel="noopener noreferrer" hidden><span aria-hidden="true">↗</span> عرض الموقع</a></p>
+          <div class="hotel-location-row">
+            <p class="hotel-location"><span aria-hidden="true">⌖</span> <span id="hotelLocation" style="color: aliceblue !important;"></span></p>
+            <a class="location-action" id="hotelLocationLink" target="_blank" rel="noopener noreferrer" hidden><span aria-hidden="true">↗</span> عرض الموقع</a>
+          </div>
         </div>
         <div class="rating-block" id="hotelRating" aria-label="التقييم">
           <span class="rating-stars" aria-hidden="true">★★★★★</span>
