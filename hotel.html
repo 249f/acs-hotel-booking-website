@@ -108,7 +108,37 @@
           <div class="contact-fields">
             <span class="form-label">بيانات التواصل</span>
             <label class="field"><span>الاسم الكامل</span><input name="fullName" type="text" autocomplete="name" placeholder="اكتب اسمك" required></label>
-            <label class="field"><span>رقم الهاتف مع مفتاح الدولة</span><input name="phone" type="tel" dir="ltr" autocomplete="tel" inputmode="tel" pattern="\+[1-9][0-9]{7,14}" maxlength="16" title="أدخل الرقم مع مفتاح الدولة، مثل +249912345785" placeholder="+249912345785" required></label>
+            <div class="field phone-field">
+              <span>رقم الهاتف</span>
+              <div class="phone-input-group" dir="ltr">
+                <select id="phoneCountryCode" name="phoneCountryCode" autocomplete="tel-country-code" aria-label="مفتاح الدولة" required>
+                  <option value="+213">الجزائر +213</option>
+                  <option value="+973">البحرين +973</option>
+                  <option value="+269">جزر القمر +269</option>
+                  <option value="+253">جيبوتي +253</option>
+                  <option value="+20">مصر +20</option>
+                  <option value="+964">العراق +964</option>
+                  <option value="+962">الأردن +962</option>
+                  <option value="+965">الكويت +965</option>
+                  <option value="+961">لبنان +961</option>
+                  <option value="+218">ليبيا +218</option>
+                  <option value="+222">موريتانيا +222</option>
+                  <option value="+212">المغرب +212</option>
+                  <option value="+968">عُمان +968</option>
+                  <option value="+970">فلسطين +970</option>
+                  <option value="+974">قطر +974</option>
+                  <option value="+966">السعودية +966</option>
+                  <option value="+252">الصومال +252</option>
+                  <option value="+249" selected>السودان +249</option>
+                  <option value="+963">سوريا +963</option>
+                  <option value="+216">تونس +216</option>
+                  <option value="+971">الإمارات +971</option>
+                  <option value="+967">اليمن +967</option>
+                </select>
+                <input id="phoneNumber" name="phone" type="tel" dir="ltr" autocomplete="tel-national" inputmode="numeric" pattern="[0-9]{4,14}" maxlength="14" placeholder="912345785" title="أدخل الرقم بدون مفتاح الدولة" required>
+              </div>
+              <small class="phone-hint">اختر مفتاح الدولة ثم اكتب الرقم بدون الصفر الأول أو المفتاح.</small>
+            </div>
             <label class="field"><span>البريد الإلكتروني <small>اختياري</small></span><input name="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
             <label class="field"><span>ملاحظة للفندق <small>اختياري</small></span><textarea name="message" rows="2" placeholder="أي طلبات أو تفاصيل إضافية؟"></textarea></label>
           </div>
@@ -138,6 +168,6 @@
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
-  <script src="hotel.js?v=booking-confirmation"></script>
+  <script src="hotel.js?v=arab-phone-scroll-lock"></script>
 </body>
 </html>

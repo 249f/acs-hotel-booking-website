@@ -13,6 +13,8 @@ const bookingForm = document.querySelector('#bookingForm');
 const checkInInput = document.querySelector('#checkIn');
 const checkOutInput = document.querySelector('#checkOut');
 const guestCount = document.querySelector('#guestCount');
+const phoneCountryCode = document.querySelector('#phoneCountryCode');
+const phoneNumber = document.querySelector('#phoneNumber');
 const toast = document.querySelector('#toast');
 const bookingSuccessDialog = document.querySelector('#bookingSuccessDialog');
 let toastTimer;
@@ -199,19 +201,31 @@ guestCount.addEventListener('input', () => {
   const guestNumber = Number(guestCount.value);
   if (guestNumber > 10) guestCount.value = '10';
 });
+function validatePhoneNumber() {
+  const countryDigits = phoneCountryCode.value.replace('+', '');
+  const nationalDigits = phoneNumber.value.trim().replace(/^0+/, '');
+  const totalDigits = countryDigits.length + nationalDigits.length;
+  const isValid = /^\d+$/.test(nationalDigits) && totalDigits >= 8 && totalDigits <= 15;
+  phoneNumber.setCustomValidity(isValid ? '' : 'تحقق من الرقم ومفتاح الدولة، ويجب ألا يتجاوز الرقم 15 خانة.');
+  return isValid;
+}
+phoneNumber.addEventListener('input', validatePhoneNumber);
+phoneCountryCode.addEventListener('change', validatePhoneNumber);
 roomList.addEventListener('change', updateBookingSummary);
 
 bookingForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (!hotelData.id || !hotelData.rooms.length) return;
+  validatePhoneNumber();
   if (!bookingForm.reportValidity()) return;
 
   const formData = new FormData(bookingForm);
   const selectedRoom = hotelData.rooms.find((room) => room.id === formData.get('roomChoice')) ?? hotelData.rooms[0];
+  const nationalPhone = String(formData.get('phone')).trim().replace(/^0+/, '');
   const booking = {
     full_name: String(formData.get('fullName')).trim(),
     number_of_guests: Number(guestCount.value),
-    phone_number: String(formData.get('phone')).trim(),
+    phone_number: `${phoneCountryCode.value}${nationalPhone}`,
     notes: String(formData.get('message') || '').trim(),
     arrive_date: checkInInput.value,
     leave_date: checkOutInput.value,
@@ -234,6 +248,8 @@ bookingForm.addEventListener('submit', async (event) => {
       data: booking
     });
     bookingSuccessDialog.showModal();
+    document.documentElement.classList.add('booking-modal-open');
+    document.body.classList.add('booking-modal-open');
   } catch (error) {
     console.error('Unable to create booking in Appwrite:', error);
     showToast('تعذر إرسال طلب الحجز. تحقق من اتصالك وحاول مرة أخرى.');
@@ -284,6 +300,13 @@ imageDialog.addEventListener('click', (event) => {
   if (event.target === imageDialog) imageDialog.close();
 });
 document.querySelector('#bookingSuccessClose').addEventListener('click', () => bookingSuccessDialog.close());
+bookingSuccessDialog.addEventListener('close', () => {
+  document.documentElement.classList.remove('booking-modal-open');
+  document.body.classList.remove('booking-modal-open');
+});
+document.addEventListener('wheel', (event) => {
+  if (bookingSuccessDialog.open) event.preventDefault();
+}, { passive: false });
 
 function handleImageError(event) {
   const image = event.currentTarget;

@@ -721,6 +721,32 @@ body.nav-open {
 .field select option {
   color: #102237;
 }
+.phone-input-group {
+  display: grid;
+  grid-template-columns: minmax(112px, 0.9fr) minmax(0, 1fr);
+  gap: 7px;
+}
+.phone-input-group select,
+.phone-input-group input {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  outline: 0;
+  color: #f7f9ff;
+  background: #102237;
+  font-size: 9px;
+}
+.phone-input-group select:focus,
+.phone-input-group input:focus { border-color: #aaa4ff; }
+.phone-input-group select option { color: #102237; background: white; }
+.phone-hint { color: #8998aa; font-size: 7px; line-height: 1.7; }
+.phone-input-group input { background: rgba(255, 255, 255, 0.045); }
+.phone-input-group input::placeholder { color: #74849a; }
+html.booking-modal-open,
+body.booking-modal-open { overflow: hidden; }
 .field textarea {
   resize: vertical;
   min-height: 58px;
