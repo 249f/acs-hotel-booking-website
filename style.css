@@ -607,7 +607,7 @@ body.nav-open {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDJ47l3Te7mYpveagBO1tmDNXiWHLiqYjK4g7o_m-kAQ&s=10")
+  background: url("./assets/experince.jfif")
     center 52% / cover;
 }
 .experience:after {
