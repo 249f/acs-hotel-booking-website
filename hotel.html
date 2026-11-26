@@ -33,31 +33,17 @@
       <div class="heading-row">
         <div>
           <!-- <span class="eyebrow"><i></i> إقامة على ساحل البحر الأحمر</span> -->
-          <h1 id="hotelName">فندق مارينا <span class="verified" aria-label="فندق موصى به"></span></h1>
-          <p class="hotel-location"><span aria-hidden="true">⌖</span> بورتسودان، السودان <a href="#location">عرض الموقع</a></p>
+          <h1 id="hotelName">جاري تحميل الفندق...</h1>
+          <p class="hotel-location"><span aria-hidden="true">⌖</span> <span id="hotelLocation"></span> <a href="#location">عرض الموقع</a></p>
         </div>
-        <div class="rating-block" aria-label="التقييم 4.9 من 5 بناءً على 128 تقييماً">
+        <div class="rating-block" id="hotelRating" aria-label="التقييم">
           <span class="rating-stars" aria-hidden="true">★★★★★</span>
-          <strong>4.9</strong><small>ممتاز · 128 تقييماً</small>
+          <strong id="hotelRatingValue">-</strong><small id="hotelReviewCount">0 تقييماً</small>
         </div>
       </div>
     </section>
 
-    <section class="gallery page-shell" id="gallery" aria-label="صور فندق مارينا">
-      <button class="gallery-main gallery-image" type="button" data-full-image="https://www.marinahotelportsudan.com/assets/IMG_5262-DEBpNDGn.webp" aria-label="تكبير صورة الفندق">
-        <img src="https://www.marinahotelportsudan.com/assets/IMG_5262-DEBpNDGn.webp" alt="واجهة فندق مارينا في بورتسودان" fetchpriority="high">
-        <span class="gallery-caption"><b>فندق مارينا</b><small>بورتسودان · السودان</small></span>
-      </button>
-      <button class="gallery-tile gallery-image" type="button" data-full-image="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1400&q=85" aria-label="تكبير صورة الغرفة">
-        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1400&q=85" alt="غرفة فندقية عصرية بإضاءة دافئة" loading="lazy">
-      </button>
-      <button class="gallery-tile gallery-image" type="button" data-full-image="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=85" aria-label="تكبير صورة التصميم الداخلي">
-        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=85" alt="تفاصيل التصميم الداخلي للفندق" loading="lazy">
-      </button>
-      <button class="gallery-tile gallery-image" type="button" data-full-image="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1400&q=85" aria-label="تكبير صورة الجناح">
-        <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1400&q=85" alt="جناح فندقي واسع" loading="lazy">
-        <span class="gallery-more">عرض الصور <b aria-hidden="true">↙</b></span>
-      </button>
+    <section class="gallery page-shell" id="gallery" aria-label="صور الفندق">
     </section>
 
     <div class="hotel-layout page-shell">
@@ -70,7 +56,7 @@
 
         <section class="content-section about-section">
           <div class="section-title"><div><span class="eyebrow muted">تعرّف على المكان</span><h2>إقامة هادئة <em>بروح البحر.</em></h2></div><span class="section-index"></span></div>
-          <p class="description">في فندق مارينا، تبدأ إقامتك بإطلالة ساحلية وأجواء مريحة في قلب بورتسودان. صُممت المساحات لتمنحك وقتاً هادئاً بعد يوم حافل، مع غرف مجهزة وخيارات تناسب الإقامة القصيرة والرحلات العائلية.</p>
+          <p class="description" id="hotelDescription">جاري تحميل تفاصيل الفندق...</p>
           <!-- <div class="amenities" aria-label="مرافق الفندق">
             <span><i>⌁</i> واي فاي مجاني</span>
             <span><i>◷</i> استقبال على مدار الساعة</span>
@@ -84,7 +70,7 @@
         <section class="content-section rooms-section" id="rooms">
           <div class="section-title"><div><span class="eyebrow muted">اختر ما يناسبك</span><h2>الغرف <em>والعروض المتاحة.</em></h2></div><span class="section-index"></span></div>
           <p class="section-note">الأسعار لليلة الواحدة. اختر غرفة لاحتساب إجمالي مدة إقامتك.</p>
-          <div class="room-list" id="roomList" aria-live="polite"></div>
+          <div class="room-list" id="roomList" aria-live="polite"><p class="section-note">جاري تحميل أنواع الغرف...</p></div>
         </section>
 
         <!-- <section class="content-section location-section" id="location">
@@ -109,10 +95,10 @@
           <label class="field guest-field"><span>عدد الضيوف</span><select id="guestCount" name="guestCount"><option value="1">ضيف واحد</option><option value="2" selected>ضيفان</option><option value="3">3 ضيوف</option><option value="4">4 ضيوف</option></select></label>
 
           <div class="price-summary" aria-live="polite">
-            <div><span>الغرفة المختارة</span><b id="selectedRoomName">الغرفة الكلاسيكية</b></div>
+            <div><span>الغرفة المختارة</span><b id="selectedRoomName">اختر غرفة</b></div>
             <div><span>مدة الإقامة</span><b><span id="nightCount">2</span> ليلة</b></div>
-            <div class="nightly-price"><span>سعر الليلة</span><b id="nightlyPrice">185,000 SDG</b></div>
-            <div class="total-row"><span>الإجمالي التقديري</span><strong id="totalPrice">370,000 <small>SDG</small></strong></div>
+            <div class="nightly-price"><span>سعر الليلة</span><b id="nightlyPrice">-</b></div>
+            <div class="total-row"><span>الإجمالي التقديري</span><strong id="totalPrice">-</strong></div>
             <small class="price-disclaimer">السعر النهائي والتوفر يؤكدان بعد التواصل مع الفندق.</small>
           </div>
 
@@ -142,6 +128,7 @@
     <img id="dialogImage" src="" alt="">
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
   <script src="hotel.js"></script>
 </body>
 </html>

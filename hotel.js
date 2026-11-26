@@ -1,42 +1,7 @@
-const hotelData = {
-  name: 'فندق مارينا',
-  currency: 'SDG',
-  rooms: [
-    {
-      id: 'classic',
-      name: 'الغرفة الكلاسيكية',
-      description: 'مساحة مريحة بإطلالة على المدينة، مناسبة لإقامة هادئة.',
-      price: 185000,
-      previousPrice: 210000,
-      offer: 'عرض الإقامة',
-      capacity: 2,
-      image: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=600&q=80',
-      perks: ['سرير مزدوج', 'واي فاي']
-    },
-    {
-      id: 'sea-view',
-      name: 'غرفة بإطلالة بحرية',
-      description: 'استيقظ على أفق البحر الأحمر مع مساحة جلوس مريحة.',
-      price: 265000,
-      previousPrice: 300000,
-      offer: 'خصم ١٢٪',
-      capacity: 2,
-      image: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=600&q=80',
-      perks: ['إطلالة بحرية', 'إفطار لشخصين']
-    },
-    {
-      id: 'suite',
-      name: 'جناح مارينا',
-      description: 'جناح واسع مع غرفة معيشة منفصلة وخدمات إضافية.',
-      price: 390000,
-      previousPrice: null,
-      offer: 'مساحة أوسع',
-      capacity: 4,
-      image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80',
-      perks: ['سرير كبير', 'إفطار لشخصين']
-    }
-  ]
-};
+const hotelData = { id: '', name: '', currency: 'SDG', rooms: [] };
+const databaseId = '6b074c920033972ccd2b';
+const hotelsTableId = '6b074ca20031795e3be4';
+const pricingTableId = 'pricing';
 
 const roomList = document.querySelector('#roomList');
 const bookingForm = document.querySelector('#bookingForm');
@@ -47,23 +12,61 @@ const toast = document.querySelector('#toast');
 let toastTimer;
 
 const formatPrice = (amount) => `${new Intl.NumberFormat('en-US').format(amount)} ${hotelData.currency}`;
+const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (character) => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+})[character]);
+
+function renderHotel(hotel) {
+  hotelData.id = hotel.$id;
+  hotelData.name = hotel.name || '';
+  document.title = `${hotelData.name} | إقامة`;
+  document.querySelector('#hotelName').textContent = hotelData.name;
+  document.querySelector('#hotelLocation').textContent = hotel.location || '';
+  document.querySelector('#hotelDescription').textContent = hotel.description || '';
+  document.querySelector('#hotelRatingValue').textContent = hotel.rating || '-';
+  document.querySelector('#hotelReviewCount').textContent = `${new Intl.NumberFormat('ar').format(Number(hotel.number_of_reviews) || 0)} تقييماً`;
+  document.querySelector('#hotelRating').setAttribute('aria-label', `التقييم ${hotel.rating || '-'} من 5`);
+
+  const gallery = document.querySelector('#gallery');
+  const images = [...new Set([hotel.main_image, ...(Array.isArray(hotel.images) ? hotel.images : [])].filter(Boolean))];
+  if (!images.length) images.push('assets/hero%20background.jfif');
+  gallery.innerHTML = images.slice(0, 4).map((image, index) => `
+    <button class="${index === 0 ? 'gallery-main' : 'gallery-tile'} gallery-image" type="button" data-full-image="${escapeHtml(image)}" aria-label="تكبير صورة ${escapeHtml(hotelData.name)}">
+      <img src="${escapeHtml(image)}" alt="${escapeHtml(hotelData.name)}" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
+      ${index === 0 ? `<span class="gallery-caption"><b>${escapeHtml(hotelData.name)}</b><small>${escapeHtml(hotel.location || '')}</small></span>` : ''}
+      ${index === 3 ? '<span class="gallery-more">عرض الصور <b aria-hidden="true">↙</b></span>' : ''}
+    </button>
+  `).join('');
+  gallery.querySelectorAll('img').forEach((image) => image.addEventListener('error', handleImageError));
+}
 
 function renderRooms() {
+  if (!hotelData.rooms.length) {
+    roomList.innerHTML = '<p class="section-note">لا توجد غرف مضافة لهذا الفندق حالياً.</p>';
+    document.querySelector('.submit-button').disabled = true;
+    return;
+  }
+  document.querySelector('.submit-button').disabled = false;
   roomList.innerHTML = hotelData.rooms.map((room, index) => `
-    <label class="room-option${index === 0 ? ' selected' : ''}" data-room-id="${room.id}">
-      <img src="${room.image}" alt="${room.name}" loading="lazy">
+    <label class="room-option${index === 0 ? ' selected' : ''}" data-room-id="${escapeHtml(room.id)}">
+      <img src="${escapeHtml(room.image || 'assets/hero%20background.jfif')}" alt="${escapeHtml(room.name)}" loading="lazy">
       <div class="room-info">
-        <div class="room-title-row"><h3>${room.name}</h3><span class="room-offer">${room.offer}</span></div>
-        <p>${room.description}</p>
-        <div class="room-perks">${room.perks.map((perk) => `<span>${perk}</span>`).join('')}</div>
+        <div class="room-title-row"><h3>${escapeHtml(room.name)}</h3>${room.discountAvailable ? '<span class="room-offer">عرض خاص</span>' : ''}</div>
+        <p>${escapeHtml(room.description)}</p>
+        <div class="room-perks">${room.features.map((feature) => `<span>${escapeHtml(feature)}</span>`).join('')}</div>
       </div>
       <div class="room-price">
-        ${room.previousPrice ? `<del>${formatPrice(room.previousPrice)}</del>` : ''}
+        ${room.discountAvailable ? `<del>${formatPrice(room.price)}</del>` : ''}
         <strong>${formatPrice(room.price)}</strong><small>لليلة الواحدة</small>
       </div>
-      <input class="room-radio" type="radio" name="roomChoice" value="${room.id}" aria-label="اختيار ${room.name}"${index === 0 ? ' checked' : ''}>
+      <input class="room-radio" type="radio" name="roomChoice" value="${escapeHtml(room.id)}" aria-label="اختيار ${escapeHtml(room.name)}"${index === 0 ? ' checked' : ''}>
     </label>
   `).join('');
+  roomList.querySelectorAll('img').forEach((image) => image.addEventListener('error', handleImageError));
 }
 
 function toLocalDateString(date) {
@@ -89,6 +92,7 @@ function getNightCount() {
 }
 
 function updateBookingSummary() {
+  if (!hotelData.rooms.length) return;
   const selectedId = bookingForm.querySelector('input[name="roomChoice"]:checked')?.value ?? hotelData.rooms[0].id;
   const selectedRoom = hotelData.rooms.find((room) => room.id === selectedId) ?? hotelData.rooms[0];
   const nights = getNightCount();
@@ -99,10 +103,6 @@ function updateBookingSummary() {
   document.querySelectorAll('.room-option').forEach((option) => {
     option.classList.toggle('selected', option.dataset.roomId === selectedRoom.id);
   });
-  guestCount.querySelectorAll('option').forEach((option) => {
-    option.disabled = Number(option.value) > selectedRoom.capacity;
-  });
-  if (Number(guestCount.value) > selectedRoom.capacity) guestCount.value = String(selectedRoom.capacity);
 }
 
 function showToast(message) {
@@ -112,7 +112,58 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.remove('show'), 4200);
 }
 
-renderRooms();
+async function loadHotelAndRooms() {
+  const hotelId = new URLSearchParams(window.location.search).get('id');
+  if (!hotelId) {
+    document.querySelector('#hotelName').textContent = 'لم يتم تحديد الفندق';
+    document.querySelector('#hotelDescription').textContent = 'ارجع إلى قائمة الفنادق واختر الفندق الذي ترغب في استعراضه.';
+    roomList.innerHTML = '<p class="section-note">لا يوجد فندق محدد.</p>';
+    document.querySelector('.submit-button').disabled = true;
+    return;
+  }
+
+  try {
+    const client = new Appwrite.Client()
+      .setEndpoint('https://fra.cloud.appwrite.io/v1')
+      .setProject('6b074c38001d1dc73c54');
+    const tablesDB = new Appwrite.TablesDB(client);
+    const hotel = await tablesDB.getRow({ databaseId, tableId: hotelsTableId, rowId: hotelId });
+    renderHotel(hotel);
+
+    let queries = [Appwrite.Query.equal('hotel_id', hotelId), Appwrite.Query.limit(100)];
+    const pricingRows = [];
+    while (true) {
+      const response = await tablesDB.listRows({ databaseId, tableId: pricingTableId, queries });
+      pricingRows.push(...response.rows);
+      if (response.rows.length < 100) break;
+      queries = [Appwrite.Query.equal('hotel_id', hotelId), Appwrite.Query.limit(100), Appwrite.Query.cursorAfter(response.rows.at(-1).$id)];
+    }
+
+    hotelData.rooms = pricingRows.map((row) => {
+      const regularPrice = Number(row.price) || 0;
+      const discountAvailable = row.discount_available === true;
+      const discountedPrice = Number(row.price_after_discount);
+      return {
+        id: row.$id,
+        name: row.name || 'غرفة',
+        description: row.description || '',
+        price: discountAvailable && Number.isFinite(discountedPrice) && discountedPrice > 0 ? discountedPrice : regularPrice,
+        originalPrice: regularPrice,
+        discountAvailable,
+        image: row.image || '',
+        features: Array.isArray(row.features) ? row.features : []
+      };
+    });
+    renderRooms();
+    if (hotelData.rooms.length) updateBookingSummary();
+  } catch (error) {
+    console.error('Unable to load hotel or pricing from Appwrite:', error);
+    document.querySelector('#hotelName').textContent = 'تعذر تحميل بيانات الفندق';
+    document.querySelector('#hotelDescription').textContent = 'تحقق من صلاحية القراءة للجدولين ومن صحة hotel_id في جدول pricing.';
+    roomList.innerHTML = '<p class="section-note">تعذر تحميل أنواع الغرف. تحقق من صلاحيات القراءة في Appwrite.</p>';
+    document.querySelector('.submit-button').disabled = true;
+  }
+}
 
 const today = new Date();
 const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
@@ -135,6 +186,7 @@ roomList.addEventListener('change', updateBookingSummary);
 
 bookingForm.addEventListener('submit', (event) => {
   event.preventDefault();
+  if (!hotelData.rooms.length) return;
   if (!bookingForm.reportValidity()) return;
   const formData = new FormData(bookingForm);
   const selectedRoom = hotelData.rooms.find((room) => room.id === formData.get('roomChoice')) ?? hotelData.rooms[0];
@@ -169,24 +221,26 @@ document.addEventListener('keydown', (event) => {
 
 const imageDialog = document.querySelector('#imageDialog');
 const dialogImage = document.querySelector('#dialogImage');
-document.querySelectorAll('.gallery-image').forEach((button) => {
-  button.addEventListener('click', () => {
-    const image = button.querySelector('img');
-    dialogImage.src = button.dataset.fullImage;
-    dialogImage.alt = image.alt;
-    imageDialog.showModal();
-  });
+document.querySelector('#gallery').addEventListener('click', (event) => {
+  const button = event.target.closest('.gallery-image');
+  if (!button) return;
+  const image = button.querySelector('img');
+  dialogImage.src = button.dataset.fullImage;
+  dialogImage.alt = image.alt;
+  imageDialog.showModal();
 });
 imageDialog.querySelector('.dialog-close').addEventListener('click', () => imageDialog.close());
 imageDialog.addEventListener('click', (event) => {
   if (event.target === imageDialog) imageDialog.close();
 });
 
-document.querySelectorAll('img').forEach((image) => {
-  image.addEventListener('error', () => {
-    if (!image.dataset.fallbackApplied) {
-      image.dataset.fallbackApplied = 'true';
-      image.src = 'assets/hero-resort1.png';
-    }
-  });
-});
+function handleImageError(event) {
+  const image = event.currentTarget;
+  if (!image.dataset.fallbackApplied) {
+    image.dataset.fallbackApplied = 'true';
+    image.src = 'assets/hero%20background.jfif';
+  }
+}
+document.querySelectorAll('img').forEach((image) => image.addEventListener('error', handleImageError));
+
+loadHotelAndRooms();
