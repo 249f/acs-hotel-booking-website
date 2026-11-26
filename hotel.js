@@ -113,7 +113,9 @@ function showToast(message) {
 }
 
 async function loadHotelAndRooms() {
-  const hotelId = new URLSearchParams(window.location.search).get('id');
+  const queryHotelId = new URLSearchParams(window.location.search).get('id');
+  const fragmentHotelId = new URLSearchParams(window.location.hash.slice(1)).get('hotelId');
+  const hotelId = queryHotelId || fragmentHotelId;
   if (!hotelId) {
     document.querySelector('#hotelName').textContent = 'لم يتم تحديد الفندق';
     document.querySelector('#hotelDescription').textContent = 'ارجع إلى قائمة الفنادق واختر الفندق الذي ترغب في استعراضه.';

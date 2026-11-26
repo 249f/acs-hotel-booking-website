@@ -64,7 +64,7 @@ function renderHotel(hotel) {
           <span class="rating" aria-label="التقييم ${escapeHtml(hotel.rating)} من 5">★ ${escapeHtml(hotel.rating)}</span>
         </div>
         <div class="hotel-meta"><span>${escapeHtml(hotel.description)}</span><strong>${new Intl.NumberFormat('ar').format(reviews)} <small>تقييم</small></strong></div>
-        <a class="hotel-link" href="hotel.html?id=${encodeURIComponent(hotel.$id)}">التفاصيل <b aria-hidden="true">←</b></a>
+        <a class="hotel-link" href="hotel.html?id=${encodeURIComponent(hotel.$id)}#hotelId=${encodeURIComponent(hotel.$id)}">التفاصيل <b aria-hidden="true">←</b></a>
       </div>
     </article>
   `;

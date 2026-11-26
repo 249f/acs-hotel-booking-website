@@ -488,6 +488,11 @@ body.nav-open {
   overflow: hidden;
   transition: 0.3s;
 }
+.hotel-grid > a.hotel-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
 .hotel-card:hover {
   transform: translateY(-6px);
   background: rgba(255, 255, 255, 0.075);
@@ -497,6 +502,17 @@ body.nav-open {
   background-size: cover;
   background-position: center;
   position: relative;
+}
+.hotel-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hotel-loading {
+  grid-column: 1 / -1;
+  color: #a9b4c4;
 }
 
 .hotel-image:after {

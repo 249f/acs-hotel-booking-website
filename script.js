@@ -57,3 +57,63 @@ function updateHeaderOnScroll(){
 }
 window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
 updateHeaderOnScroll();
+
+const homeHotelGrid = $('#hotels .hotel-grid');
+const homeEscapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (character) => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+})[character]);
+
+async function loadHomeHotels() {
+  try {
+    const client = new Appwrite.Client()
+      .setEndpoint('https://fra.cloud.appwrite.io/v1')
+      .setProject('6b074c38001d1dc73c54');
+    const tablesDB = new Appwrite.TablesDB(client);
+    const response = await tablesDB.listRows({
+      databaseId: '6b074c920033972ccd2b',
+      tableId: '6b074ca20031795e3be4',
+      queries: [Appwrite.Query.limit(5)]
+    });
+
+    if (!response.rows.length) {
+      homeHotelGrid.innerHTML = '<p class="hotel-loading">لا توجد فنادق مضافة حالياً.</p>';
+      return;
+    }
+
+    homeHotelGrid.innerHTML = response.rows.map((hotel) => {
+      const image = hotel.main_image || hotel.images?.[0] || 'assets/hero%20background.jfif';
+      const reviews = new Intl.NumberFormat('ar').format(Number(hotel.number_of_reviews) || 0);
+      return `
+        <a class="hotel-card" href="hotel.html?id=${encodeURIComponent(hotel.$id)}#hotelId=${encodeURIComponent(hotel.$id)}">
+          <div class="hotel-image">
+            <img src="${homeEscapeHtml(image)}" alt="${homeEscapeHtml(hotel.name)}" loading="lazy">
+            <span class="hotel-tag">${homeEscapeHtml(hotel.location)}</span>
+          </div>
+          <div class="hotel-details">
+            <div><span class="hotel-location">${homeEscapeHtml(hotel.location)}</span><h3>${homeEscapeHtml(hotel.name)}</h3></div>
+            <span class="rating">★ ${homeEscapeHtml(hotel.rating)}</span>
+            <div class="hotel-meta"><span>${homeEscapeHtml(hotel.description)}</span><strong>${reviews} <small>تقييم</small></strong></div>
+          </div>
+        </a>
+      `;
+    }).join('');
+
+    homeHotelGrid.querySelectorAll('img').forEach((image) => {
+      image.addEventListener('error', () => {
+        if (!image.dataset.fallbackApplied) {
+          image.dataset.fallbackApplied = 'true';
+          image.src = 'assets/hero%20background.jfif';
+        }
+      });
+    });
+  } catch (error) {
+    console.error('Unable to load homepage hotels from Appwrite:', error);
+    homeHotelGrid.innerHTML = '<p class="hotel-loading">تعذر تحميل الفنادق. تصفح <a href="Hotels.html">قائمة الفنادق</a>.</p>';
+  }
+}
+
+loadHomeHotels();
