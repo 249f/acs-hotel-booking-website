@@ -116,4 +116,56 @@ async function loadHomeHotels() {
   }
 }
 
+async function loadFeaturedHotels() {
+  const featuredHotels = $('#featuredHotels');
+  const hotelIds = ['6b074f2f0039f19690b4', '6b0835220013d11d8298'];
+
+  try {
+    const client = new Appwrite.Client()
+      .setEndpoint('https://fra.cloud.appwrite.io/v1')
+      .setProject('6b074c38001d1dc73c54');
+    const tablesDB = new Appwrite.TablesDB(client);
+    const results = await Promise.allSettled(hotelIds.map((hotelId) => tablesDB.getRow({
+      databaseId: '6b074c920033972ccd2b',
+      tableId: '6b074ca20031795e3be4',
+      rowId: hotelId
+    })));
+    const hotels = results.filter((result) => result.status === 'fulfilled').map((result) => result.value);
+
+    if (!hotels.length) {
+      featuredHotels.innerHTML = '<p class="hotel-loading">تعذر تحميل الفنادق المميزة.</p>';
+      return;
+    }
+
+    featuredHotels.innerHTML = hotels.map((hotel) => {
+      const image = hotel.main_image || hotel.images?.[0] || 'assets/hero%20background.jfif';
+      const reviews = new Intl.NumberFormat('ar').format(Number(hotel.number_of_reviews) || 0);
+      const hotelUrl = `hotel.html?id=${encodeURIComponent(hotel.$id)}#hotelId=${encodeURIComponent(hotel.$id)}`;
+      return `
+        <a class="offer-card" href="${hotelUrl}" aria-label="استكشف ${homeEscapeHtml(hotel.name)}">
+          <img class="offer-photo" src="${homeEscapeHtml(image)}" alt="${homeEscapeHtml(hotel.name)}" loading="lazy">
+          <div class="offer-info"><span>${homeEscapeHtml(hotel.location)}</span><h3>${homeEscapeHtml(hotel.name)}</h3><div class="price-row"><span>★ ${homeEscapeHtml(hotel.rating || '-')} <small>(${reviews} تقييم)</small></span><strong>استكشف الفندق <small aria-hidden="true">↙</small></strong></div></div>
+        </a>
+      `;
+    }).join('');
+
+    featuredHotels.querySelectorAll('img').forEach((image) => {
+      image.addEventListener('error', () => {
+        if (!image.dataset.fallbackApplied) {
+          image.dataset.fallbackApplied = 'true';
+          image.src = 'assets/hero%20background.jfif';
+        }
+      });
+    });
+
+    results.filter((result) => result.status === 'rejected').forEach((result) => {
+      console.error('Unable to load a featured hotel from Appwrite:', result.reason);
+    });
+  } catch (error) {
+    console.error('Unable to load featured hotels from Appwrite:', error);
+    featuredHotels.innerHTML = '<p class="hotel-loading">تعذر تحميل الفنادق المميزة.</p>';
+  }
+}
+
 loadHomeHotels();
+loadFeaturedHotels();
