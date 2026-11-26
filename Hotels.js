@@ -50,6 +50,7 @@ function escapeHtml(value = '') {
 }
 
 function renderHotel(hotel) {
+  const hotelId = hotel.id ?? hotel.$id;
   const image = hotel.main_image || hotel.images?.[0] || 'assets/hero%20background.jfif';
   const reviews = Number(hotel.number_of_reviews) || 0;
   return `
@@ -64,7 +65,7 @@ function renderHotel(hotel) {
           <span class="rating" aria-label="التقييم ${escapeHtml(hotel.rating)} من 5">★ ${escapeHtml(hotel.rating)}</span>
         </div>
         <div class="hotel-meta"><span>${escapeHtml(hotel.description)}</span><strong>${new Intl.NumberFormat('ar').format(reviews)} <small>تقييم</small></strong></div>
-        <a class="hotel-link" href="hotel.html?id=${encodeURIComponent(hotel.$id)}#hotelId=${encodeURIComponent(hotel.$id)}">التفاصيل <b aria-hidden="true">←</b></a>
+        <a class="hotel-link" href="hotel.html?id=${encodeURIComponent(hotelId)}#hotelId=${encodeURIComponent(hotelId)}">التفاصيل <b aria-hidden="true">←</b></a>
       </div>
     </article>
   `;
@@ -186,29 +187,14 @@ document.addEventListener('keydown', (event) => {
 
 async function loadHotels() {
   try {
-    const client = new Appwrite.Client()
-      .setEndpoint('https://fra.cloud.appwrite.io/v1')
-      .setProject('6b074c38001d1dc73c54');
-    const tablesDB = new Appwrite.TablesDB(client);
-    let queries = [Appwrite.Query.limit(100)];
-
-    while (true) {
-      const response = await tablesDB.listRows({
-        databaseId: '6b074c920033972ccd2b',
-        tableId: '6b074ca20031795e3be4',
-        queries
-      });
-      hotelRows.push(...response.rows);
-      if (response.rows.length < 100) break;
-      queries = [Appwrite.Query.limit(100), Appwrite.Query.cursorAfter(response.rows.at(-1).$id)];
-    }
+    hotelRows = await IqamaApi.getHotels();
 
     renderCityTabs();
     renderDirectory();
   } catch (error) {
-    console.error('Unable to load hotels from Appwrite:', error);
+    console.error('Unable to load hotels from Laravel API:', error);
     hotelCount.textContent = 'تعذر الاتصال';
-    citySections.innerHTML = '<div class="empty-state" role="alert"><h3>تعذر تحميل الفنادق</h3><p>تحقق من صلاحية القراءة للجدول وإضافة نطاق الموقع إلى منصات المشروع في Appwrite.</p></div>';
+    citySections.innerHTML = '<div class="empty-state" role="alert"><h3>تعذر تحميل الفنادق</h3><p>تحقق من تشغيل Laravel API ومن قيمة API_BASE_URL وإعدادات CORS.</p></div>';
   }
 }
 

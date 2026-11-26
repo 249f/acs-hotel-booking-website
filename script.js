@@ -69,26 +69,19 @@ const homeEscapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (charac
 
 async function loadHomeHotels() {
   try {
-    const client = new Appwrite.Client()
-      .setEndpoint('https://fra.cloud.appwrite.io/v1')
-      .setProject('6b074c38001d1dc73c54');
-    const tablesDB = new Appwrite.TablesDB(client);
-    const response = await tablesDB.listRows({
-      databaseId: '6b074c920033972ccd2b',
-      tableId: '6b074ca20031795e3be4',
-      queries: [Appwrite.Query.limit(5)]
-    });
+    const hotels = (await IqamaApi.getHotels()).slice(0, 5);
 
-    if (!response.rows.length) {
+    if (!hotels.length) {
       homeHotelGrid.innerHTML = '<p class="hotel-loading">لا توجد فنادق مضافة حالياً.</p>';
       return;
     }
 
-    homeHotelGrid.innerHTML = response.rows.map((hotel) => {
+    homeHotelGrid.innerHTML = hotels.map((hotel) => {
+      const hotelId = hotel.id ?? hotel.$id;
       const image = hotel.main_image || hotel.images?.[0] || 'assets/hero%20background.jfif';
       const reviews = new Intl.NumberFormat('ar').format(Number(hotel.number_of_reviews) || 0);
       return `
-        <a class="hotel-card" href="hotel.html?id=${encodeURIComponent(hotel.$id)}#hotelId=${encodeURIComponent(hotel.$id)}">
+        <a class="hotel-card" href="hotel.html?id=${encodeURIComponent(hotelId)}#hotelId=${encodeURIComponent(hotelId)}">
           <div class="hotel-image">
             <img src="${homeEscapeHtml(image)}" alt="${homeEscapeHtml(hotel.name)}" loading="lazy">
             <span class="hotel-tag">${homeEscapeHtml(hotel.location)}</span>
@@ -111,7 +104,7 @@ async function loadHomeHotels() {
       });
     });
   } catch (error) {
-    console.error('Unable to load homepage hotels from Appwrite:', error);
+    console.error('Unable to load homepage hotels from Laravel API:', error);
     homeHotelGrid.innerHTML = '<p class="hotel-loading">تعذر تحميل الفنادق. تصفح <a href="Hotels.html">قائمة الفنادق</a>.</p>';
   }
 }

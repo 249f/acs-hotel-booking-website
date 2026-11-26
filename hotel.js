@@ -1,12 +1,4 @@
 const hotelData = { id: '', name: '', currency: 'SDG', rooms: [] };
-const databaseId = '6b074c920033972ccd2b';
-const hotelsTableId = '6b074ca20031795e3be4';
-const pricingTableId = 'pricing';
-const bookingsTableId = '6b078e550034d118607c';
-const client = new Appwrite.Client()
-  .setEndpoint('https://fra.cloud.appwrite.io/v1')
-  .setProject('6b074c38001d1dc73c54');
-const tablesDB = new Appwrite.TablesDB(client);
 
 const roomList = document.querySelector('#roomList');
 const bookingForm = document.querySelector('#bookingForm');
@@ -29,8 +21,9 @@ const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (character)
 })[character]);
 
 function renderHotel(hotel) {
-  hotelData.id = hotel.$id;
+  hotelData.id = hotel.id ?? hotel.$id;
   hotelData.name = hotel.name || '';
+  hotelData.currency = hotel.currency || 'SDG';
   document.title = `${hotelData.name} | إقامة`;
   document.querySelector('#hotelName').textContent = hotelData.name;
   document.querySelector('#hotelLocation').textContent = hotel.location || '';
@@ -143,40 +136,32 @@ async function loadHotelAndRooms() {
   }
 
   try {
-    const hotel = await tablesDB.getRow({ databaseId, tableId: hotelsTableId, rowId: hotelId });
+    const hotel = await IqamaApi.getHotel(hotelId);
     renderHotel(hotel);
 
-    let queries = [Appwrite.Query.equal('hotel_id', hotelId), Appwrite.Query.limit(100)];
-    const pricingRows = [];
-    while (true) {
-      const response = await tablesDB.listRows({ databaseId, tableId: pricingTableId, queries });
-      pricingRows.push(...response.rows);
-      if (response.rows.length < 100) break;
-      queries = [Appwrite.Query.equal('hotel_id', hotelId), Appwrite.Query.limit(100), Appwrite.Query.cursorAfter(response.rows.at(-1).$id)];
-    }
-
-    hotelData.rooms = pricingRows.map((row) => {
-      const regularPrice = Number(row.price) || 0;
-      const discountAvailable = row.discount_available === true;
-      const discountedPrice = Number(row.price_after_discount);
+    const rooms = await IqamaApi.getHotelRooms(hotelId);
+    hotelData.rooms = rooms.map((room) => {
+      const regularPrice = Number(room.price) || 0;
+      const discountAvailable = room.discount_available === true || Number(room.price_after_discount) > 0;
+      const discountedPrice = Number(room.price_after_discount);
       return {
-        id: row.$id,
-        name: row.name || 'غرفة',
-        description: row.description || '',
+        id: room.id ?? room.$id,
+        name: room.name || 'غرفة',
+        description: room.description || '',
         price: discountAvailable && Number.isFinite(discountedPrice) && discountedPrice > 0 ? discountedPrice : regularPrice,
         originalPrice: regularPrice,
         discountAvailable,
-        image: row.image || '',
-        features: Array.isArray(row.features) ? row.features : []
+        image: room.image || room.image_url || '',
+        features: Array.isArray(room.features) ? room.features : []
       };
     });
     renderRooms();
     if (hotelData.rooms.length) updateBookingSummary();
   } catch (error) {
-    console.error('Unable to load hotel or pricing from Appwrite:', error);
+    console.error('Unable to load hotel or rooms from Laravel API:', error);
     document.querySelector('#hotelName').textContent = 'تعذر تحميل بيانات الفندق';
-    document.querySelector('#hotelDescription').textContent = 'تحقق من صلاحية القراءة للجدولين ومن صحة hotel_id في جدول pricing.';
-    roomList.innerHTML = '<p class="section-note">تعذر تحميل أنواع الغرف. تحقق من صلاحيات القراءة في Appwrite.</p>';
+    document.querySelector('#hotelDescription').textContent = error.message || 'تحقق من تشغيل Laravel API ومن صحة معرّف الفندق.';
+    roomList.innerHTML = '<p class="section-note">تعذر تحميل أنواع الغرف. تحقق من تشغيل Laravel API وإعدادات CORS.</p>';
     document.querySelector('.submit-button').disabled = true;
   }
 }
@@ -229,8 +214,8 @@ bookingForm.addEventListener('submit', async (event) => {
     notes: String(formData.get('message') || '').trim(),
     arrive_date: checkInInput.value,
     leave_date: checkOutInput.value,
-    offer_id: selectedRoom.id,
     offer_title: selectedRoom.name,
+    room_id: selectedRoom.id,
     hotel_id: hotelData.id,
     hotel_name: hotelData.name
   };
@@ -241,18 +226,13 @@ bookingForm.addEventListener('submit', async (event) => {
   submitButton.disabled = true;
   submitButton.setAttribute('aria-busy', 'true');
   try {
-    await tablesDB.createRow({
-      databaseId,
-      tableId: bookingsTableId,
-      rowId: Appwrite.ID.unique(),
-      data: booking
-    });
+    await IqamaApi.createBooking(booking);
     bookingSuccessDialog.showModal();
     document.documentElement.classList.add('booking-modal-open');
     document.body.classList.add('booking-modal-open');
   } catch (error) {
-    console.error('Unable to create booking in Appwrite:', error);
-    showToast('تعذر إرسال طلب الحجز. تحقق من اتصالك وحاول مرة أخرى.');
+    console.error('Unable to create booking through Laravel API:', error);
+    showToast(error.message || 'تعذر إرسال طلب الحجز. تحقق من اتصالك وحاول مرة أخرى.');
   } finally {
     submitButton.disabled = false;
     submitButton.removeAttribute('aria-busy');
