@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="hotel.css?v=map-action-layout">
+  <link rel="stylesheet" href="hotel.css?v=booking-confirmation">
   <title>فندق مارينا | إقامة</title>
 </head>
 <body>
@@ -108,7 +108,7 @@
           <div class="contact-fields">
             <span class="form-label">بيانات التواصل</span>
             <label class="field"><span>الاسم الكامل</span><input name="fullName" type="text" autocomplete="name" placeholder="اكتب اسمك" required></label>
-            <label class="field"><span>رقم الهاتف</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="مثال: 09xxxxxxxx" required></label>
+            <label class="field"><span>رقم الهاتف مع مفتاح الدولة</span><input name="phone" type="tel" dir="ltr" autocomplete="tel" inputmode="tel" pattern="\+[1-9][0-9]{7,14}" maxlength="16" title="أدخل الرقم مع مفتاح الدولة، مثل +249912345785" placeholder="+249912345785" required></label>
             <label class="field"><span>البريد الإلكتروني <small>اختياري</small></span><input name="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
             <label class="field"><span>ملاحظة للفندق <small>اختياري</small></span><textarea name="message" rows="2" placeholder="أي طلبات أو تفاصيل إضافية؟"></textarea></label>
           </div>
@@ -130,8 +130,14 @@
     <button class="dialog-close" type="button" aria-label="إغلاق الصورة">×</button>
     <img id="dialogImage" src="" alt="">
   </dialog>
+  <dialog class="booking-success-dialog" id="bookingSuccessDialog" aria-labelledby="bookingSuccessTitle" aria-describedby="bookingSuccessMessage">
+    <div class="booking-success-mark" aria-hidden="true">✓</div>
+    <h2 id="bookingSuccessTitle">تم استلام طلب الحجز بنجاح</h2>
+    <p id="bookingSuccessMessage">سيقوم الفندق بالتواصل معك في أقرب وقت ممكن.</p>
+    <button class="booking-success-close" id="bookingSuccessClose" type="button">حسناً</button>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
-  <script src="hotel.js?v=clean-route-support"></script>
+  <script src="hotel.js?v=booking-confirmation"></script>
 </body>
 </html>

@@ -14,6 +14,7 @@ const checkInInput = document.querySelector('#checkIn');
 const checkOutInput = document.querySelector('#checkOut');
 const guestCount = document.querySelector('#guestCount');
 const toast = document.querySelector('#toast');
+const bookingSuccessDialog = document.querySelector('#bookingSuccessDialog');
 let toastTimer;
 
 const formatPrice = (amount) => `${new Intl.NumberFormat('en-US').format(amount)} ${hotelData.currency}`;
@@ -232,7 +233,7 @@ bookingForm.addEventListener('submit', async (event) => {
       rowId: Appwrite.ID.unique(),
       data: booking
     });
-    showToast(`تم إرسال طلب الحجز بنجاح إلى ${hotelData.name}.`);
+    bookingSuccessDialog.showModal();
   } catch (error) {
     console.error('Unable to create booking in Appwrite:', error);
     showToast('تعذر إرسال طلب الحجز. تحقق من اتصالك وحاول مرة أخرى.');
@@ -282,6 +283,7 @@ imageDialog.querySelector('.dialog-close').addEventListener('click', () => image
 imageDialog.addEventListener('click', (event) => {
   if (event.target === imageDialog) imageDialog.close();
 });
+document.querySelector('#bookingSuccessClose').addEventListener('click', () => bookingSuccessDialog.close());
 
 function handleImageError(event) {
   const image = event.currentTarget;

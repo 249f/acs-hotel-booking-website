@@ -878,6 +878,60 @@ body.nav-open {
   background: rgba(1, 8, 16, 0.85);
   backdrop-filter: blur(8px);
 }
+.booking-success-dialog {
+  width: min(92vw, 460px);
+  padding: 34px 30px 28px;
+  border: 1px solid rgba(143, 224, 200, 0.42);
+  border-radius: 12px;
+  color: #f7f9ff;
+  background: #0c1d2c;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+.booking-success-dialog::backdrop {
+  background: rgba(2, 10, 18, 0.58);
+  backdrop-filter: blur(9px);
+}
+.booking-success-mark {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 18px;
+  border: 1px solid rgba(143, 224, 200, 0.55);
+  border-radius: 50%;
+  color: #09241f;
+  background: #8fe0c8;
+  font-size: 25px;
+  font-weight: 700;
+}
+.booking-success-dialog h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.8;
+}
+.booking-success-dialog p {
+  margin: 10px 0 22px;
+  color: #aab6c7;
+  font-size: 11px;
+  line-height: 1.9;
+}
+.booking-success-close {
+  min-width: 110px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  color: #09241f;
+  background: #8fe0c8;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.booking-success-close:hover { background: #b0f0dc; }
+.booking-success-close:focus-visible { outline: 2px solid white; outline-offset: 3px; }
 .image-dialog img {
   display: block;
   width: 100%;
