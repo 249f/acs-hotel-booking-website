@@ -2,6 +2,11 @@ const hotelData = { id: '', name: '', currency: 'SDG', rooms: [] };
 const databaseId = '6b074c920033972ccd2b';
 const hotelsTableId = '6b074ca20031795e3be4';
 const pricingTableId = 'pricing';
+const bookingsTableId = '6b078e550034d118607c';
+const client = new Appwrite.Client()
+  .setEndpoint('https://fra.cloud.appwrite.io/v1')
+  .setProject('6b074c38001d1dc73c54');
+const tablesDB = new Appwrite.TablesDB(client);
 
 const roomList = document.querySelector('#roomList');
 const bookingForm = document.querySelector('#bookingForm');
@@ -135,10 +140,6 @@ async function loadHotelAndRooms() {
   }
 
   try {
-    const client = new Appwrite.Client()
-      .setEndpoint('https://fra.cloud.appwrite.io/v1')
-      .setProject('6b074c38001d1dc73c54');
-    const tablesDB = new Appwrite.TablesDB(client);
     const hotel = await tablesDB.getRow({ databaseId, tableId: hotelsTableId, rowId: hotelId });
     renderHotel(hotel);
 
@@ -193,16 +194,52 @@ checkInInput.addEventListener('change', () => {
   updateBookingSummary();
 });
 checkOutInput.addEventListener('change', updateBookingSummary);
-guestCount.addEventListener('change', updateBookingSummary);
+guestCount.addEventListener('input', () => {
+  const guestNumber = Number(guestCount.value);
+  if (guestNumber > 10) guestCount.value = '10';
+});
 roomList.addEventListener('change', updateBookingSummary);
 
-bookingForm.addEventListener('submit', (event) => {
+bookingForm.addEventListener('submit', async (event) => {
   event.preventDefault();
-  if (!hotelData.rooms.length) return;
+  if (!hotelData.id || !hotelData.rooms.length) return;
   if (!bookingForm.reportValidity()) return;
+
   const formData = new FormData(bookingForm);
   const selectedRoom = hotelData.rooms.find((room) => room.id === formData.get('roomChoice')) ?? hotelData.rooms[0];
-  showToast(`تم تجهيز طلب إقامتك في ${hotelData.name}. سيُرسل للفندق عند ربط خدمة الحجز.`);
+  const booking = {
+    full_name: String(formData.get('fullName')).trim(),
+    number_of_guests: Number(guestCount.value),
+    phone_number: String(formData.get('phone')).trim(),
+    notes: String(formData.get('message') || '').trim(),
+    arrive_date: checkInInput.value,
+    leave_date: checkOutInput.value,
+    offer_id: selectedRoom.id,
+    offer_title: selectedRoom.name,
+    hotel_id: hotelData.id,
+    hotel_name: hotelData.name
+  };
+  const email = String(formData.get('email') || '').trim();
+  if (email) booking.email = email;
+
+  const submitButton = bookingForm.querySelector('.submit-button');
+  submitButton.disabled = true;
+  submitButton.setAttribute('aria-busy', 'true');
+  try {
+    await tablesDB.createRow({
+      databaseId,
+      tableId: bookingsTableId,
+      rowId: Appwrite.ID.unique(),
+      data: booking
+    });
+    showToast(`تم إرسال طلب الحجز بنجاح إلى ${hotelData.name}.`);
+  } catch (error) {
+    console.error('Unable to create booking in Appwrite:', error);
+    showToast('تعذر إرسال طلب الحجز. تحقق من اتصالك وحاول مرة أخرى.');
+  } finally {
+    submitButton.disabled = false;
+    submitButton.removeAttribute('aria-busy');
+  }
 });
 
 const siteHeader = document.querySelector('.site-header');

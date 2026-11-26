@@ -95,7 +95,7 @@
             <label class="field"><span>تاريخ الوصول</span><input id="checkIn" name="checkIn" type="date" required></label>
             <label class="field"><span>تاريخ المغادرة</span><input id="checkOut" name="checkOut" type="date" required></label>
           </div>
-          <label class="field guest-field"><span>عدد الضيوف</span><select id="guestCount" name="guestCount"><option value="1">ضيف واحد</option><option value="2" selected>ضيفان</option><option value="3">3 ضيوف</option><option value="4">4 ضيوف</option></select></label>
+          <label class="field guest-field"><span>عدد الضيوف</span><input id="guestCount" name="guestCount" type="number" min="1" max="10" step="1" value="2" inputmode="numeric" required></label>
 
           <div class="price-summary" aria-live="polite">
             <div><span>الغرفة المختارة</span><b id="selectedRoomName">اختر غرفة</b></div>
