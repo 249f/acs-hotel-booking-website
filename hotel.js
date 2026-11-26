@@ -26,6 +26,16 @@ function renderHotel(hotel) {
   document.title = `${hotelData.name} | إقامة`;
   document.querySelector('#hotelName').textContent = hotelData.name;
   document.querySelector('#hotelLocation').textContent = hotel.location || '';
+  const locationLink = document.querySelector('#hotelLocationLink');
+  try {
+    const mapUrl = new URL(hotel.location_link);
+    if (['http:', 'https:'].includes(mapUrl.protocol)) {
+      locationLink.href = mapUrl.href;
+      locationLink.hidden = false;
+    }
+  } catch {
+    locationLink.hidden = true;
+  }
   document.querySelector('#hotelDescription').textContent = hotel.description || '';
   document.querySelector('#hotelRatingValue').textContent = hotel.rating || '-';
   document.querySelector('#hotelReviewCount').textContent = `${new Intl.NumberFormat('ar').format(Number(hotel.number_of_reviews) || 0)} تقييماً`;
