@@ -37,7 +37,7 @@ const cityTabs = document.querySelector('#cityTabs');
 const emptyState = document.querySelector('#emptyState');
 const hotelCount = document.querySelector('#hotelCount');
 let hotelRows = [];
-let activeCity = 'all';
+let activeCity = 'الخرطوم';
 
 function escapeHtml(value = '') {
   return String(value).replace(/[&<>"']/g, (character) => ({
