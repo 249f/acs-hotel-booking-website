@@ -8,10 +8,6 @@ const cities = [
       { src: 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80', alt: 'أمواج البحر على الساحل', label: 'الساحل' },
       { src: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80', alt: 'شاطئ رملي هادئ', label: 'الشاطئ' }
     ],
-    hotels: [
-      { name: 'فندق مارينا', rating: '4.9', price: '185,000', amenities: 'مسبح · واي فاي', image: 'https://www.marinahotelportsudan.com/assets/IMG_5262-DEBpNDGn.webp', alt: 'فندق مارينا في بورتسودان', status: 'متاح للحجز', detailUrl: 'hotel.html' },
-      { name: 'فندق البصيري', rating: '4.8', price: '230,000', amenities: 'إطلالة بحرية · سبا', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxmj0J_4be1SRTQJZgoxFYhSkZGit0DqPxfh0BlEYykg&s=10', alt: 'فندق البصيري في بورتسودان', status: 'متاح للحجز', detailUrl: 'hotel.html' }
-    ]
   },
   {
     name: 'الخرطوم',
@@ -22,11 +18,6 @@ const cities = [
       { src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnv-AvQyiN0hSW-bDoFujaDemfmjAQLgCLYsbOjbBkCw&s=10', alt: 'أفق مدينة عند الغروب', label: 'أفق المدينة' },
       { src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxhi4z6oMH0e8p_tLULDPRvU1a3KbsyiCuldhQbSYnyA&s=10', alt: 'أضواء المدينة ليلاً', label: 'المدينة ليلاً' }
     ],
-    hotels: [
-      { name: 'فندق السلام', rating: '4.9', price: '165,000', amenities: 'حديقة · مطعم', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIs4050lanxJI1-fLRVrwRH6Ypj4z0ZUQt-4SStXV8Dg&s=10', alt: 'فندق السلام في الخرطوم', status: 'متاح للحجز', detailUrl: 'hotel.html' },
-      { name: 'فندق القراند هوتيل', rating: '4.9', price: '180,000', amenities: 'مطعم · واي فاي', image: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/28/b8/b7/42/capti_r.jpg?w=800&h=800&s=1', alt: 'فندق القراند هوتيل في الخرطوم', status: 'متاح للحجز', detailUrl: 'hotel.html' },
-      { name: 'فندق كورنثيا', rating: '4.8', price: '200,000', amenities: 'إطلالة على النيل · مسبح', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeQ4E85FE7eZvIzFxZZhTi1Rp1kkobZTTqCUPT3fHFRA&s=10', alt: 'فندق كورنثيا في الخرطوم', status: 'متاح للحجز', detailUrl: 'hotel.html' }
-    ]
   },
   {
     name: 'أمدرمان',
@@ -37,49 +28,62 @@ const cities = [
       { src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3APN7Txt7gYTPoT8HqJdCVdI-APRxTxRteLrR_0Du-g&s=10', alt: 'مبانٍ وأسواق المدينة', label: 'المدينة القديمة' },
       { src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFBqNltVGbUQIKTSm3OtZKZPrS92oS7tQZJKMiHnphCw&s=10', alt: 'أضواء المدينة عند المساء', label: 'أمسيات أمدرمان' }
     ],
-    hotels: []
   }
 ];
 
 const citySections = document.querySelector('#citySections');
 const hotelSearch = document.querySelector('#hotelSearch');
+const cityTabs = document.querySelector('#cityTabs');
 const emptyState = document.querySelector('#emptyState');
 const hotelCount = document.querySelector('#hotelCount');
-let activeCity = 'الخرطوم';
+let hotelRows = [];
+let activeCity = 'all';
+
+function escapeHtml(value = '') {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[character]);
+}
 
 function renderHotel(hotel) {
+  const image = hotel.main_image || hotel.images?.[0] || 'assets/hero%20background.jfif';
+  const reviews = Number(hotel.number_of_reviews) || 0;
   return `
     <article class="hotel-card">
       <div class="hotel-image">
-        <img src="${hotel.image}" alt="${hotel.alt}" loading="lazy">
-        <span class="hotel-tag">${hotel.status}</span>
+        <img src="${escapeHtml(image)}" alt="${escapeHtml(hotel.name)}" loading="lazy">
+        <span class="hotel-tag">${escapeHtml(hotel.location)}</span>
       </div>
       <div class="hotel-details">
         <div class="hotel-details-top">
-          <div><span class="hotel-location">${hotel.city}</span><h4>${hotel.name}</h4></div>
-          <span class="rating" aria-label="التقييم ${hotel.rating} من 5">★ ${hotel.rating}</span>
+          <div><span class="hotel-location">${escapeHtml(hotel.location)}</span><h4>${escapeHtml(hotel.name)}</h4></div>
+          <span class="rating" aria-label="التقييم ${escapeHtml(hotel.rating)} من 5">★ ${escapeHtml(hotel.rating)}</span>
         </div>
-        <div class="hotel-meta"><span>${hotel.amenities}</span><strong>${hotel.price} SDG <small>/ ليلة</small></strong></div>
-        <a class="hotel-link" href="${hotel.detailUrl}">التفاصيل والحجز <b aria-hidden="true">←</b></a>
+        <div class="hotel-meta"><span>${escapeHtml(hotel.description)}</span><strong>${new Intl.NumberFormat('ar').format(reviews)} <small>تقييم</small></strong></div>
+        <a class="hotel-link" href="hotel.html?id=${encodeURIComponent(hotel.$id)}#hotelId=${encodeURIComponent(hotel.$id)}">التفاصيل <b aria-hidden="true">←</b></a>
       </div>
     </article>
   `;
 }
 
 function renderCity(city, hotels) {
-  const photos = city.photos.map((photo) => `
+  const photos = (city.photos || []).map((photo) => `
     <div class="city-photo"><img src="${photo.src}" alt="${photo.alt}" loading="lazy"><span>${photo.label}</span></div>
   `).join('');
   return `
-    <section class="city-section" aria-labelledby="city-${city.name}">
+    <section class="city-section" aria-labelledby="city-${escapeHtml(city.name)}">
       <div class="city-heading">
-        <div><span class="eyebrow muted">${city.region}</span><h3 id="city-${city.name}">${city.name}</h3></div>
-        <p>${city.description}</p>
+        <div><span class="eyebrow muted">${escapeHtml(city.region)}</span><h3 id="city-${escapeHtml(city.name)}">${escapeHtml(city.name)}</h3></div>
+        <p>${escapeHtml(city.description)}</p>
         <span>${new Intl.NumberFormat('ar').format(hotels.length)} فنادق</span>
       </div>
-      <div class="city-photo-strip" aria-label="صور من ${city.name}">${photos}</div>
+      ${photos ? `<div class="city-photo-strip" aria-label="صور من ${escapeHtml(city.name)}">${photos}</div>` : ''}
       <div class="city-hotels-heading" style = "margin-top: 5rem; margin-bottom: 1rem;">
-        <div><span class="eyebrow muted">خيارات الإقامة</span><h4>فنادق ${city.name}</h4></div>
+        <div><span class="eyebrow muted">خيارات الإقامة</span><h4>فنادق ${escapeHtml(city.name)}</h4></div>
         <span>${new Intl.NumberFormat('ar').format(hotels.length)} فنادق متاحة</span>
       </div>
       ${hotels.length ? `<div class="hotel-grid">${hotels.map(renderHotel).join('')}</div>` : '<div class="empty-state city-empty"><span class="empty-icon" aria-hidden="true">⌂</span><h3>لا توجد فنادق مضافة في هذه المدينة حالياً</h3><p>نعمل على إضافة خيارات إقامة جديدة قريباً.</p></div>'}
@@ -89,57 +93,60 @@ function renderCity(city, hotels) {
 
 function renderDirectory() {
   const query = hotelSearch.value.trim().toLocaleLowerCase('ar');
-  const matchingCities = cities
-    .filter((city) => activeCity === 'all' || city.name === activeCity)
-    .map((city) => {
-      const cityMatchesQuery = city.name.toLocaleLowerCase('ar').includes(query);
-      const hotels = city.hotels
-        .map((hotel) => ({ ...hotel, city: city.name }))
-        .filter((hotel) => !query || cityMatchesQuery || hotel.name.toLocaleLowerCase('ar').includes(query) || hotel.amenities.toLocaleLowerCase('ar').includes(query));
-      return { city, hotels };
-    })
-    .filter(({ city, hotels }) => !query || city.name.toLocaleLowerCase('ar').includes(query) || hotels.length > 0);
+  const matchingRows = hotelRows.filter((hotel) => {
+    const city = String(hotel.location || '');
+    const searchable = [hotel.name, hotel.location, hotel.description].join(' ').toLocaleLowerCase('ar');
+    return (activeCity === 'all' || city === activeCity) && (!query || searchable.includes(query));
+  });
+  const locations = [...new Set(matchingRows.map((hotel) => hotel.location || 'غير محدد'))];
+  const groups = locations.map((location) => {
+    const city = cities.find((item) => item.name === location) || {
+      name: location,
+      region: 'السودان',
+      description: `خيارات إقامة في ${location}.`,
+      photos: []
+    };
+    return { city, hotels: matchingRows.filter((hotel) => (hotel.location || 'غير محدد') === location) };
+  });
 
-  const resultCount = matchingCities.reduce((count, item) => count + item.hotels.length, 0);
-  if (activeCity === 'all') {
-    const allHotels = matchingCities.flatMap(({ hotels }) => hotels);
-    citySections.innerHTML = allHotels.length ? `<div class="hotel-grid">${allHotels.map(renderHotel).join('')}</div>` : '';
-  } else {
-    citySections.innerHTML = matchingCities.map(({ city, hotels }) => renderCity(city, hotels)).join('');
-  }
-  emptyState.hidden = matchingCities.length > 0;
-  hotelCount.textContent = `${new Intl.NumberFormat('ar').format(resultCount)} فنادق متاحة`;
+  citySections.innerHTML = groups.map(({ city, hotels }) => renderCity(city, hotels)).join('');
+  emptyState.hidden = matchingRows.length > 0;
+  hotelCount.textContent = `${new Intl.NumberFormat('ar').format(matchingRows.length)} فنادق متاحة`;
   citySections.querySelectorAll('img').forEach((image) => {
     image.addEventListener('error', () => {
       if (!image.dataset.fallbackApplied) {
         image.dataset.fallbackApplied = 'true';
-        image.src = 'assets/hero-resort1.png';
+        image.src = 'assets/hero%20background.jfif';
       }
     });
   });
 }
 
-document.querySelectorAll('.city-tab').forEach((tab) => {
-  tab.addEventListener('click', () => {
-    activeCity = tab.dataset.city;
-    document.querySelectorAll('.city-tab').forEach((item) => {
-      const isActive = item === tab;
-      item.classList.toggle('active', isActive);
-      item.setAttribute('aria-pressed', String(isActive));
+function renderCityTabs() {
+  const locations = [...new Set(hotelRows.map((hotel) => hotel.location || 'غير محدد'))];
+  cityTabs.innerHTML = [
+    `<button class="city-tab${activeCity === 'all' ? ' active' : ''}" type="button" data-city="all" aria-pressed="${activeCity === 'all'}">كل المدن <span>${new Intl.NumberFormat('ar').format(hotelRows.length)}</span></button>`,
+    ...locations.map((location) => {
+      const count = hotelRows.filter((hotel) => (hotel.location || 'غير محدد') === location).length;
+      const isActive = activeCity === location;
+      return `<button class="city-tab${isActive ? ' active' : ''}" type="button" data-city="${escapeHtml(location)}" aria-pressed="${isActive}">${escapeHtml(location)} <span>${new Intl.NumberFormat('ar').format(count)}</span></button>`;
+    })
+  ].join('');
+
+  cityTabs.querySelectorAll('.city-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      activeCity = tab.dataset.city;
+      renderCityTabs();
+      renderDirectory();
     });
-    renderDirectory();
   });
-});
+}
 
 hotelSearch.addEventListener('input', renderDirectory);
 document.querySelector('#clearFilters').addEventListener('click', () => {
-  activeCity = 'الخرطوم';
+  activeCity = 'all';
   hotelSearch.value = '';
-  document.querySelectorAll('.city-tab').forEach((tab) => {
-    const isActive = tab.dataset.city === 'الخرطوم';
-    tab.classList.toggle('active', isActive);
-    tab.setAttribute('aria-pressed', String(isActive));
-  });
+  renderCityTabs();
   renderDirectory();
   hotelSearch.focus();
 });
@@ -177,4 +184,32 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && mainNav.classList.contains('open')) setNavigationOpen(false);
 });
 
-renderDirectory();
+async function loadHotels() {
+  try {
+    const client = new Appwrite.Client()
+      .setEndpoint('https://fra.cloud.appwrite.io/v1')
+      .setProject('6b074c38001d1dc73c54');
+    const tablesDB = new Appwrite.TablesDB(client);
+    let queries = [Appwrite.Query.limit(100)];
+
+    while (true) {
+      const response = await tablesDB.listRows({
+        databaseId: '6b074c920033972ccd2b',
+        tableId: '6b074ca20031795e3be4',
+        queries
+      });
+      hotelRows.push(...response.rows);
+      if (response.rows.length < 100) break;
+      queries = [Appwrite.Query.limit(100), Appwrite.Query.cursorAfter(response.rows.at(-1).$id)];
+    }
+
+    renderCityTabs();
+    renderDirectory();
+  } catch (error) {
+    console.error('Unable to load hotels from Appwrite:', error);
+    hotelCount.textContent = 'تعذر الاتصال';
+    citySections.innerHTML = '<div class="empty-state" role="alert"><h3>تعذر تحميل الفنادق</h3><p>تحقق من صلاحية القراءة للجدول وإضافة نطاق الموقع إلى منصات المشروع في Appwrite.</p></div>';
+  }
+}
+
+loadHotels();

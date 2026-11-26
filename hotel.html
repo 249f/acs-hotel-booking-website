@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="hotel.css">
+  <link rel="stylesheet" href="hotel.css?v=booking-confirmation">
   <title>فندق مارينا | إقامة</title>
 </head>
 <body>
@@ -33,31 +33,20 @@
       <div class="heading-row">
         <div>
           <!-- <span class="eyebrow"><i></i> إقامة على ساحل البحر الأحمر</span> -->
-          <h1 id="hotelName">فندق مارينا <span class="verified" aria-label="فندق موصى به"></span></h1>
-          <p class="hotel-location"><span aria-hidden="true">⌖</span> بورتسودان، السودان <a href="#location">عرض الموقع</a></p>
+          <h1 id="hotelName">جاري تحميل الفندق...</h1>
+          <div class="hotel-location-row">
+            <p class="hotel-location"><span aria-hidden="true">⌖</span> <span id="hotelLocation" style="color: aliceblue !important;"></span></p>
+            <a class="location-action" id="hotelLocationLink" target="_blank" rel="noopener noreferrer" hidden><span aria-hidden="true">↗</span> عرض الموقع</a>
+          </div>
         </div>
-        <div class="rating-block" aria-label="التقييم 4.9 من 5 بناءً على 128 تقييماً">
+        <div class="rating-block" id="hotelRating" aria-label="التقييم">
           <span class="rating-stars" aria-hidden="true">★★★★★</span>
-          <strong>4.9</strong><small>ممتاز · 128 تقييماً</small>
+          <strong id="hotelRatingValue">-</strong><small id="hotelReviewCount">0 تقييماً</small>
         </div>
       </div>
     </section>
 
-    <section class="gallery page-shell" id="gallery" aria-label="صور فندق مارينا">
-      <button class="gallery-main gallery-image" type="button" data-full-image="https://www.marinahotelportsudan.com/assets/IMG_5262-DEBpNDGn.webp" aria-label="تكبير صورة الفندق">
-        <img src="https://www.marinahotelportsudan.com/assets/IMG_5262-DEBpNDGn.webp" alt="واجهة فندق مارينا في بورتسودان" fetchpriority="high">
-        <span class="gallery-caption"><b>فندق مارينا</b><small>بورتسودان · السودان</small></span>
-      </button>
-      <button class="gallery-tile gallery-image" type="button" data-full-image="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1400&q=85" aria-label="تكبير صورة الغرفة">
-        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1400&q=85" alt="غرفة فندقية عصرية بإضاءة دافئة" loading="lazy">
-      </button>
-      <button class="gallery-tile gallery-image" type="button" data-full-image="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=85" aria-label="تكبير صورة التصميم الداخلي">
-        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=85" alt="تفاصيل التصميم الداخلي للفندق" loading="lazy">
-      </button>
-      <button class="gallery-tile gallery-image" type="button" data-full-image="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1400&q=85" aria-label="تكبير صورة الجناح">
-        <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1400&q=85" alt="جناح فندقي واسع" loading="lazy">
-        <span class="gallery-more">عرض الصور <b aria-hidden="true">↙</b></span>
-      </button>
+    <section class="gallery page-shell" id="gallery" aria-label="صور الفندق">
     </section>
 
     <div class="hotel-layout page-shell">
@@ -69,8 +58,8 @@
         </div> -->
 
         <section class="content-section about-section">
-          <div class="section-title"><div><span class="eyebrow muted">تعرّف على المكان</span><h2>إقامة هادئة <em>بروح البحر.</em></h2></div><span class="section-index"></span></div>
-          <p class="description">في فندق مارينا، تبدأ إقامتك بإطلالة ساحلية وأجواء مريحة في قلب بورتسودان. صُممت المساحات لتمنحك وقتاً هادئاً بعد يوم حافل، مع غرف مجهزة وخيارات تناسب الإقامة القصيرة والرحلات العائلية.</p>
+          <div class="section-title"><div><span class="eyebrow muted">تعرّف على المكان</span><h2>إقامة هادئة <em></em></h2></div><span class="section-index"></span></div>
+          <p class="description" id="hotelDescription">جاري تحميل تفاصيل الفندق...</p>
           <!-- <div class="amenities" aria-label="مرافق الفندق">
             <span><i>⌁</i> واي فاي مجاني</span>
             <span><i>◷</i> استقبال على مدار الساعة</span>
@@ -84,7 +73,7 @@
         <section class="content-section rooms-section" id="rooms">
           <div class="section-title"><div><span class="eyebrow muted">اختر ما يناسبك</span><h2>الغرف <em>والعروض المتاحة.</em></h2></div><span class="section-index"></span></div>
           <p class="section-note">الأسعار لليلة الواحدة. اختر غرفة لاحتساب إجمالي مدة إقامتك.</p>
-          <div class="room-list" id="roomList" aria-live="polite"></div>
+          <div class="room-list" id="roomList" aria-live="polite"><p class="section-note">جاري تحميل أنواع الغرف...</p></div>
         </section>
 
         <!-- <section class="content-section location-section" id="location">
@@ -106,20 +95,50 @@
             <label class="field"><span>تاريخ الوصول</span><input id="checkIn" name="checkIn" type="date" required></label>
             <label class="field"><span>تاريخ المغادرة</span><input id="checkOut" name="checkOut" type="date" required></label>
           </div>
-          <label class="field guest-field"><span>عدد الضيوف</span><select id="guestCount" name="guestCount"><option value="1">ضيف واحد</option><option value="2" selected>ضيفان</option><option value="3">3 ضيوف</option><option value="4">4 ضيوف</option></select></label>
+          <label class="field guest-field"><span>عدد الضيوف</span><input id="guestCount" name="guestCount" type="number" min="1" max="10" step="1" value="2" inputmode="numeric" required></label>
 
           <div class="price-summary" aria-live="polite">
-            <div><span>الغرفة المختارة</span><b id="selectedRoomName">الغرفة الكلاسيكية</b></div>
+            <div><span>الغرفة المختارة</span><b id="selectedRoomName">اختر غرفة</b></div>
             <div><span>مدة الإقامة</span><b><span id="nightCount">2</span> ليلة</b></div>
-            <div class="nightly-price"><span>سعر الليلة</span><b id="nightlyPrice">185,000 SDG</b></div>
-            <div class="total-row"><span>الإجمالي التقديري</span><strong id="totalPrice">370,000 <small>SDG</small></strong></div>
+            <div class="nightly-price"><span>سعر الليلة</span><b id="nightlyPrice">-</b></div>
+            <div class="total-row"><span>الإجمالي التقديري</span><strong id="totalPrice">-</strong></div>
             <small class="price-disclaimer">السعر النهائي والتوفر يؤكدان بعد التواصل مع الفندق.</small>
           </div>
 
           <div class="contact-fields">
             <span class="form-label">بيانات التواصل</span>
             <label class="field"><span>الاسم الكامل</span><input name="fullName" type="text" autocomplete="name" placeholder="اكتب اسمك" required></label>
-            <label class="field"><span>رقم الهاتف</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="مثال: 09xxxxxxxx" required></label>
+            <div class="field phone-field">
+              <span>رقم الهاتف</span>
+              <div class="phone-input-group" dir="ltr">
+                <select id="phoneCountryCode" name="phoneCountryCode" autocomplete="tel-country-code" aria-label="مفتاح الدولة" required>
+                  <option value="+213">الجزائر +213</option>
+                  <option value="+973">البحرين +973</option>
+                  <option value="+269">جزر القمر +269</option>
+                  <option value="+253">جيبوتي +253</option>
+                  <option value="+20">مصر +20</option>
+                  <option value="+964">العراق +964</option>
+                  <option value="+962">الأردن +962</option>
+                  <option value="+965">الكويت +965</option>
+                  <option value="+961">لبنان +961</option>
+                  <option value="+218">ليبيا +218</option>
+                  <option value="+222">موريتانيا +222</option>
+                  <option value="+212">المغرب +212</option>
+                  <option value="+968">عُمان +968</option>
+                  <option value="+970">فلسطين +970</option>
+                  <option value="+974">قطر +974</option>
+                  <option value="+966">السعودية +966</option>
+                  <option value="+252">الصومال +252</option>
+                  <option value="+249" selected>السودان +249</option>
+                  <option value="+963">سوريا +963</option>
+                  <option value="+216">تونس +216</option>
+                  <option value="+971">الإمارات +971</option>
+                  <option value="+967">اليمن +967</option>
+                </select>
+                <input id="phoneNumber" name="phone" type="tel" dir="ltr" autocomplete="tel-national" inputmode="numeric" pattern="[0-9]{4,14}" maxlength="14" placeholder="912345785" title="أدخل الرقم بدون مفتاح الدولة" required>
+              </div>
+              <small class="phone-hint">اختر مفتاح الدولة ثم اكتب الرقم بدون الصفر الأول أو المفتاح.</small>
+            </div>
             <label class="field"><span>البريد الإلكتروني <small>اختياري</small></span><input name="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
             <label class="field"><span>ملاحظة للفندق <small>اختياري</small></span><textarea name="message" rows="2" placeholder="أي طلبات أو تفاصيل إضافية؟"></textarea></label>
           </div>
@@ -141,7 +160,14 @@
     <button class="dialog-close" type="button" aria-label="إغلاق الصورة">×</button>
     <img id="dialogImage" src="" alt="">
   </dialog>
+  <dialog class="booking-success-dialog" id="bookingSuccessDialog" aria-labelledby="bookingSuccessTitle" aria-describedby="bookingSuccessMessage">
+    <div class="booking-success-mark" aria-hidden="true">✓</div>
+    <h2 id="bookingSuccessTitle">تم استلام طلب الحجز بنجاح</h2>
+    <p id="bookingSuccessMessage">سيقوم الفندق بالتواصل معك في أقرب وقت ممكن.</p>
+    <button class="booking-success-close" id="bookingSuccessClose" type="button">حسناً</button>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="hotel.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
+  <script src="hotel.js?v=arab-phone-scroll-lock"></script>
 </body>
 </html>

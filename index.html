@@ -61,8 +61,7 @@
     <section class="offers-section" id="offers">
       <div class="section offer-layout">
         <div class="offer-intro"><span class="eyebrow dark-eyebrow">اختيارات نوصي بها</span><h2>عش شعور<br><em>الفخامة.</em></h2><p>استمتع بإقامات مختارة بعناية وعروض حصرية تجعل كل رحلة أكثر تميزاً.</p><a class="text-link" href="#hotels">اكتشف جميع العروض <b>←</b></a></div>
-        <article class="offer-card offer-one"><div class="offer-photo"></div><span class="discount" style="display: none;">خصم ٣٠٪</span><div class="offer-info"><span>الخرطوم</span><h3>فندق القراند هوتيل</h3><div class="price-row"><span>★ 4.9 <small>(120 تقييم)</small></span><strong>180,000 SDG <small>/ الليلة</small></strong></div></div></article>
-        <article class="offer-card offer-two"><div class="offer-photo"></div><span class="discount" style="display: none;">خصم ٢٥٪</span><div class="offer-info"><span>الخرطوم</span><h3>فندق كورنثيا</h3><div class="price-row"><span>★ 4.8 <small>(86 تقييم)</small></span><strong>200,000 SDG <small>/ الليلة</small></strong></div></div></article>
+        <div class="featured-hotels" id="featuredHotels" aria-live="polite"><p class="hotel-loading">جاري تحميل الفنادق المميزة...</p></div>
       </div>
     </section>
 
@@ -72,9 +71,7 @@
         <a class="outline-link" href="Hotels.html">تصفح جميع الفنادق <b>↙</b></a>
       </div>
       <div class="hotel-grid">
-        <article class="hotel-card" onclick="location.href = 'hotel.html'"><div class="hotel-image hotel-a" style="background-image: url('https://www.marinahotelportsudan.com/assets/IMG_5262-DEBpNDGn.webp');"><span class="hotel-tag">متاح للحجز</span><button class="favorite" aria-label="أضف للمفضلة" style="display: none;">♡</button></div><div class="hotel-details"><div><span class="hotel-location">بورتسودان</span><h3>فندق مارينا</h3></div><span class="rating">★ 4.9</span><div class="hotel-meta"><span>مسبح · واي فاي</span><strong>185,000 SDG <small>/ ليلة</small></strong></div></div></article>
-        <article class="hotel-card"><div class="hotel-image hotel-b" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxmj0J_4be1SRTQJZgoxFYhSkZGit0DqPxfh0BlEYykg&s=10');"><span class="hotel-tag">متاح للحجز</span><button class="favorite" aria-label="أضف للمفضلة"  style="display: none;">♡</button></div><div class="hotel-details"><div><span class="hotel-location">بورتسودان</span><h3>فندق البصيري</h3></div><span class="rating">★ 4.8</span><div class="hotel-meta"><span>إطلالة بحرية · سبا</span><strong>230,000 SDG <small>/ ليلة</small></strong></div></div></article>
-        <article class="hotel-card"><div class="hotel-image hotel-c" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIs4050lanxJI1-fLRVrwRH6Ypj4z0ZUQt-4SStXV8Dg&s=10');"><span class="hotel-tag">متاح للحجز</span><button class="favorite" aria-label="أضف للمفضلة"  style="display: none;">♡</button></div><div class="hotel-details"><div><span class="hotel-location">الخرطوم</span><h3>فندق السلام</h3></div><span class="rating">★ 4.9</span><div class="hotel-meta"><span>حديقة · مطعم</span><strong>165,000 SDG <small>/ ليلة</small></strong></div></div></article>
+        <p class="hotel-loading" role="status">جاري تحميل الفنادق...</p>
       </div>
     </section>
 
@@ -102,6 +99,7 @@
     <div class="footer-bottom"><span>© ٢٠٢٦ إقامة. جميع الحقوق محفوظة.</span><span><a href="#">سياسة الخصوصية</a> · <a href="#">الشروط والأحكام</a></span></div>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
+  <script src="script.js?v=clean-route-support"></script>
 </body>
 </html>
