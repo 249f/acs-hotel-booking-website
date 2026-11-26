@@ -81,7 +81,7 @@ function renderRooms() {
         ${room.discountAvailable ? `<del>${formatPrice(room.price)}</del>` : ''}
         <strong>${formatPrice(room.price)}</strong><small>لليلة الواحدة</small>
       </div>
-      <input class="room-radio" type="radio" name="roomChoice" value="${escapeHtml(room.id)}" aria-label="اختيار ${escapeHtml(room.name)}"${index === 0 ? ' checked' : ''}>
+      <input class="room-radio" form="bookingForm" type="radio" name="roomChoice" value="${escapeHtml(room.id)}" aria-label="اختيار ${escapeHtml(room.name)}"${index === 0 ? ' checked' : ''}>
     </label>
   `).join('');
   roomList.querySelectorAll('img').forEach((image) => image.addEventListener('error', handleImageError));
@@ -111,7 +111,7 @@ function getNightCount() {
 
 function updateBookingSummary() {
   if (!hotelData.rooms.length) return;
-  const selectedId = bookingForm.querySelector('input[name="roomChoice"]:checked')?.value ?? hotelData.rooms[0].id;
+  const selectedId = roomList.querySelector('input[name="roomChoice"]:checked')?.value ?? hotelData.rooms[0].id;
   const selectedRoom = hotelData.rooms.find((room) => room.id === selectedId) ?? hotelData.rooms[0];
   const nights = getNightCount();
   document.querySelector('#selectedRoomName').textContent = selectedRoom.name;
