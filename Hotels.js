@@ -16,7 +16,7 @@ const cities = [
     photos: [
       { src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvupAXX70YB_cQwaTD5ubrMM_I59YXbkuWWTl5ZmtdTg&s=10', alt: 'مشهد من مدينة الخرطوم', label: 'الخرطوم' },
       { src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnv-AvQyiN0hSW-bDoFujaDemfmjAQLgCLYsbOjbBkCw&s=10', alt: 'أفق مدينة عند الغروب', label: 'أفق المدينة' },
-      { src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxhi4z6oMH0e8p_tLULDPRvU1a3KbsyiCuldhQbSYnyA&s=10', alt: 'أضواء المدينة ليلاً', label: 'المدينة ليلاً' }
+      { src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxhi4z6oMH0e8p_tLULDPRvU1a3KbsyiCuldhQbSYnyA&s=10', alt: 'أضواء المدينة ليلاً', label: '' }
     ],
   },
   {
